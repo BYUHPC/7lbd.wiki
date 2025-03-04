@@ -3,7 +3,7 @@ This line of code in the script.sh.erb is key to this next step:
 ```
 -netdev user,id=net0,net=169.254.100.0/24,dhcpstart=169.254.100.15,host=169.254.100.2,hostfwd=tcp::3389-:3389 \
 ```
-Among other things, [[this directive in the qemu setup|qemu-kvm-command-line]] states what IP address the host computer will use inside the network namespace.  In this case, the host IP address is set to 169.254.100.2.  That means our samba shares will be accessed at the address \\169.254.100.2\sharename.
+Among other things, [[this directive in the qemu setup|qemu%u2010kvm-command-line]] states what IP address the host computer will use inside the network namespace.  In this case, the host IP address is set to 169.254.100.2.  That means our samba shares will be accessed at the address \\169.254.100.2\sharename.
 
 This won't look exceptionally great to our users, so let's edit the c:\windows\system32\drivers\etc\hosts file on our Windows VM as Administrator and create an entry for 169.254.100.2.  This is the same concept as editing the /etc/hosts file in Linux as root.  In our case we added the following line at the end of the hosts file:
 ```
