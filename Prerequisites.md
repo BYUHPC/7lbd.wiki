@@ -1,3 +1,4 @@
+Each section here represents prerequisites for each portion of the install.  This might be useful if trying out a portion of the technology, or skipping optional parts of the build.
 ## Prerequisites to "Build and test a Windows VM"
 These prerequisites relate to the initial portion of the installation process.  This section which does not include integration with Slurm, Samba, Open OnDemand, the [[custom proxy| OOD Proxy]] or the security of a network namespace.  These prerequisites and sections are separate so systems administrators and managers can preview the remote access technology once it is up and running before going through the steps to integrate it with Open OnDemand, and make it secure.  
 
