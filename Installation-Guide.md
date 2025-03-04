@@ -40,7 +40,7 @@ Install, configure, and test the [[ISO NETNS plugin|ISO NETNS plugin]] to create
 These next steps will all be changes that will need to be made permanent to the Windows VM that you built previously.  Launch the VM read-write inside a network namespace to make these changes.  This may be done by creating a [[maintenance copy|Creating a maintenance OOD application]] of the 7lbd_ood code in your own sandbox and launching the VM read-write.
 
 ### Set a "permanent" password for user1
-Previously, the password for user1 was set to something temporary so the password could be left in test scripts.  Now that the initial testing is complete, set the password for user1 to something more permanent.  This password will still be needed to do maintenance on the user1 account.
+Previously, the password for user1 was set to [[something temporary|create a windows VM Image]] so the password could be left in test scripts.  Now that the initial testing is complete, set the password for user1 to something more permanent.  This password will still be needed to do maintenance on the user1 account.
 ### Network drives
 [[Configure network drives on the VM|Configure network drives on the VM]] by creating persistent mapped drives and adding a hosts file to the VM since there is no DNS server.
 ### Windows licensing
