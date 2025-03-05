@@ -13,5 +13,5 @@ What is the "gnutils_fips_override"?
 When smbd is run on a host that uses FIPS, then smbd is going to be held to certain standards for authentication and encryption.  In our case, smbd is indeed running on a host that is running in FIPS mode, but the network SMBD is talking on is an isolated network namespace with no external routes.  In this case, we allow connections to smbd inside the network namespace without any authentication.  Smbd does not allow this behavior when it detects FIPS mode, so in this case we used a library that overrides this behavior and allows smbd to operate without authentication while in FIPS mode.  We urge extreme caution when setting this up.  We are not your compliance officer or auditor and make no guarantees.
 
 ## The samba_start.sh script
-The samba_start.sh script is run as part of the Open OnDemand job.  it creates a samba config and starts smbd as the user inside the network namespace.  Edit the shares in the generated config to match whatever shares you want to create for your users.
+The samba_start.sh script is run as part of the Open OnDemand job.  it [[creates a samba config|7lbd-OOD-Install#samba_startsh]] and starts smbd as the user inside the network namespace.  Edit the shares in the generated config to match whatever shares you want to create for your users.
 
