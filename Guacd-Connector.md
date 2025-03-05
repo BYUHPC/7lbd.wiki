@@ -12,7 +12,7 @@ The Guacamole connector provides browser-based access to Windows virtual desktop
 ## Core Components
 
 ### Client Side
-Users access the Windows desktop through a standard web browser. All communication occurs over HTTPS, with authentication enforced by the Open OnDemand server. A token provided in the view.html.erb on the Open OnDemand card is also required to start the conversation.  The client's browser loads Guacamole's JavaScript client to render the Windows desktop interface and transmit user interactions.  The client JavaScript files are installed as part of the [[7lbd Guacamole build process|Build-and-test-guacamole]]. 
+Users access the Windows desktop through a standard web browser. All communication occurs over HTTPS, with 2FA authentication enforced by the Open OnDemand server. A token provided in the view.html.erb on the Open OnDemand card is also required to start the conversation.  The client's browser loads Guacamole's JavaScript client to render the Windows desktop interface and transmit user interactions.  The client JavaScript files are installed as part of the [[7lbd Guacamole build process|Build-and-test-guacamole]]. 
 
 ### Open OnDemand Server
 The Open OnDemand server functions as both the authentication gateway and reverse proxy for the system. It authenticates users with 2FA, allows them to submit and manage Windows VM jobs through a web interface, and securely routes web traffic between the user's browser and compute nodes where the Windows VMs operate.
@@ -35,14 +35,14 @@ When a job is scheduled on a compute node, several integrated components work to
 ### Session Initialization
 1. The user authenticates to Open OnDemand with 2FA credentials.
 2. Upon submitting a Windows VM job request, Slurm schedules the job on an available compute node.
-3. The ISO NETNS Spank plugin establishes an isolated network namespace with a randomly assigned communication port.
-4. Within this namespace, the system launches the Windows VM with a temporary overlay file, starts the SMBD server for file access, and initializes the Guacamole components.
+3. The ISO NETNS Spank plugin establishes an isolated network namespace with a randomly assigned communication port for Guacamole.
+4. Within this namespace, the system launches the Windows VM with a temporary overlay file, starts the SMBD server for file access, and initializes the Guacamole connector and guacd apptainer container.
 
 ### Connection Establishment
 When the user accesses their job through the Open OnDemand interface:
-1. The browser loads Guacamole's client-side JavaScript.
-2. A WebSocket connection is established through the Open OnDemand reverse proxy to the `guacd_connector.js` Node.js server.
-3. This server communicates with the `guacd` container, which connects to the Windows VM via RDP.
+1. The browser loads Guacamole's client-side JavaScript and receives a session token.
+2. A WebSocket connection is established with this session token through the Open OnDemand reverse proxy to the `guacd_connector.js` Node.js connector.  All of the Guacamole session details are contained in a separate encrypted token that the browser passes on to the connector.
+3. The Guacamole connector communicates with the `guacd` container, which connects to the Windows VM via RDP.
 4. The Windows desktop is rendered in the user's browser, with all interactions securely transmitted back and forth.
 
 ### Session Termination
@@ -58,16 +58,11 @@ The system implements multiple security layers:
 - Two-factor authentication protects user access.
 - HTTPS encryption secures all web traffic.
 - Temporary overlay files ensure VM instances start fresh for each session.
-- The ISO NETNS Spank Plugin temporarily elevates privileges only for essential administrative components.
+- The ISO NETNS Spank Plugin temporarily elevates privileges in the job only for essential administrative components.  Users cannot run code with elevated privileges.
 
 ## Maintenance and Administration
 
 VM images are stored in a shared `/apps` directory for consistency across the system. Administrators can access these images in read-write mode through a dedicated "maintenance" Open OnDemand application. This separation ensures VM images cannot be modified during normal operation.
-
-Key locations include:
-- 7lbd Open OnDemand application
-- 7lbd guacd web code (in `/apps`)
-- VM images (in `/apps`)
 
 ## Technologies Summary
 
