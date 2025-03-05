@@ -57,31 +57,8 @@ The system implements multiple security layers:
 - Isolated network namespaces prevent Windows VMs from accessing external networks or other compute resources.
 - Two-factor authentication protects user access.
 - HTTPS encryption secures all web traffic.
+- RDP port 3389 is never exposed to network (remains inside network namespace)
+- Guacd port 4822 is never exposed to network (remains inside network namespace)
+- Token required to start conversation with 7lbd connector
 - Temporary overlay files ensure VM instances start fresh for each session.
 - The ISO NETNS Spank Plugin temporarily elevates privileges in the job only for essential administrative components.  Users cannot run code with elevated privileges.
-
-## Maintenance and Administration
-
-VM images are stored in a shared `/apps` directory for consistency across the system. Administrators can access these images in read-write mode through a dedicated "maintenance" Open OnDemand application. This separation ensures VM images cannot be modified during normal operation.
-
-## Technologies Summary
-
-The Guacamole connector implementation integrates several key technologies:
-- **Open OnDemand**: Provides web-based access to HPC resources with authentication and job management
-- **Slurm with ISO NETNS Spank Plugin**: Handles job scheduling and creates secure network isolation
-- **QEMU**: Emulates the Windows virtual machine environment
-- **Apache Guacamole** (customized implementation): Enables RDP over HTTPS without client software
-- **Node.js**: Powers the WebSocket communication server
-- **Samba**: Facilitates file sharing between the Windows VM and user storage
-
-By using this architecture, the Guacamole connector delivers secure, browser-based Windows desktop access without requiring external network connectivity or specialized client software.
-
-## Relationship to Other 7lbd Connectors
-
-The Guacamole connector described in this document is one of three connector options available in the 7lbd project:
-
-1. **Guacamole Connector**: Provides browser-based access using Apache Guacamole's protocol translation.
-2. **[Connector 2]**: [Brief description of the second connector option]
-3. **[Connector 3]**: [Brief description of the third connector option]
-
-Each connector has different characteristics, requirements, and use cases. This document focuses specifically on the implementation details of the Guacamole connector option.
