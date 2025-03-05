@@ -4,7 +4,7 @@
 
 ## Features
 - Run Windows 11 VMs on cluster nodes and make interactive sessions available through Open OnDemand.
-- Utilizes [[3 different methods to deliver a desktop|Architecture#the-three-connectors]]; web-based RDP for speed and convenience, web-based VNC console access intended for systems administrators, and direct RDP access through standard RDP clients via a [[custom TLS proxy| OOD Proxy]] for maximum performance and utility.
+- Utilizes [[3 different methods to deliver a desktop|Remote-Desktop-Connectors]]; web-based RDP for speed and convenience, web-based VNC console access intended for systems administrators, and direct RDP access through standard RDP clients via a [[custom TLS proxy| OOD Proxy]] for maximum performance and utility.
 - The Windows VM, desktop visualization processes, and the integrated samba server all run in a network namespace, limiting job network traffic to job processes only.  
 - User files on the host node are available through an integrated samba server.
 - Access into the network namespace is provided only for an incoming guacamole connection, or from an RDP client accessed through the [[ custom proxy|OOD Proxy]]. .
