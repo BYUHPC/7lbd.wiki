@@ -1,15 +1,8 @@
 ## Remote Desktop Connectors
-[[Remote desktop connectors]]
-
-
-
-
+[[Remote desktop connectors]] are custom daemons part of 7lbd that run as part of the Open OnDemand job.  They allow incoming connections to the Windows VM that is running inside of a completely isolated network namespace.  
 
 ## User accounts and authentication
-[[Windows user accounts and authentication|Windows-user-accounts-and-authentication]]
-
-
-
+7lbd uses a shared account with a randomly assigned temporary password like most other Open OnDemand applications.  See how this is accomplished in the article, [[Windows user accounts and authentication|Windows-user-accounts-and-authentication]].
 
 ## File access
 
