@@ -22,8 +22,20 @@ This solution provides a browser-based RDP (Remote Desktop Protocol) connection 
 - **Ideal Use Case:** General desktop access to Windows VMs with a zero-installation solution, without the overhead of a full Apache Guacamole deployment.
 - **Performance and Features:** Performance is near the level of a dedicated RDP client.  Some features like audio may not be configured.
 
+### 2. VNC Through noVNC (Web-Based Console Access)
+[[VNC Console Connector Architecture|VNC-Console-Connector]] 
 
-[[VNC Console Connector|VNC-Console-Connector]] VM console access for administrators
+**Description:**  
+VNC through noVNC provides direct access to the VM’s console, just like sitting at the VM’s own monitor. This method is particularly useful for system administrators who need to troubleshoot boot issues or interact with the VM at a low level.
+
+**Key Points:**
+- **User Setup:** No additional user-side software; accessed through a web browser.
+- **Server Setup:** Requires installing the 7lbd Open OnDemand app. No modifications to Open OnDemand configuration.
+- **Integration:** Uses the existing websockify and reverse proxy infrastructure, similar to other noVNC-based Open OnDemand apps (e.g., MatLab).
+- **Ideal Use Case:** Troubleshooting and low-level maintenance of VMs.
+- **Performance:** Noticeable mouse lag.  Not recommended for general use.
+
+
 
 [[TLS-Proxy-Connector|TLS-Proxy-Connector]] Direct access from a RDP client
 
