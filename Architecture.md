@@ -6,7 +6,7 @@
 
 ## File access
 
-[[User File Access|User-File-Access]]
+[[User File Access|User-File-Access]] is handled by a smbd daemon running as the user in the Open OnDemand job.
 
 
 ## VM management
