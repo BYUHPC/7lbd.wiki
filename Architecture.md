@@ -35,9 +35,24 @@ VNC through noVNC provides direct access to the VM’s console, just like sittin
 - **Ideal Use Case:** Troubleshooting and low-level maintenance of VMs.
 - **Performance:** Noticeable mouse lag.  Not recommended for general use.
 
+### 3. BYU TLS Proxy (FreeRDP, Remmina, MSTSC)
+[[TLS-Proxy-Connector Architecture |TLS-Proxy-Connector]]
+
+**Description:**  
+This method introduces a custom proxy server that allows Remmina, FreeRDP, or MSTSC to connect directly to the VM. It provides greater flexibility and enhanced security options beyond the standard Open OnDemand reverse proxy.
+
+**Key Points:**
+- **User Setup:** Requires an RDP client like FreeRDP, Remmina or MSTSC on Microsoft Windows.  Additionally requires the installation of stunnel and a browser tunnel to manage the connections.
+- **Server Setup:** Install and configure a custom proxy server on the Open OnDemand servers (outside standard Open OnDemand code).
+- **Integration:** Does not alter Open OnDemand code and can tighten security for both this new RDP connection and other applications.
+- **Ideal Use Case:** Enhanced security and flexible RDP access.
+- **Performance and Features:** Performance and features depend on the RDP client used to connect.
+- **More Information:** See [xxxx] for details on the custom proxy server and client software.
 
 
-[[TLS-Proxy-Connector|TLS-Proxy-Connector]] Direct access from a RDP client
+
+
+
 
 ## User accounts and authentication
 [[Windows user accounts and authentication|Windows-user-accounts-and-authentication]]
