@@ -7,7 +7,7 @@
 #  Build, configure and test guacamole
 
 - Download 7lbd
-- On a node with Internet, compile, download, and build all of the code by running the build script in the 7lbd_apps folder:
+- On a node with Internet, compile, download, and build all of the code by running the build script in the [7lbd_apps](https://github.com/BYUHPC/7lbd/tree/main/7lbd_apps) folder:
 ```bash
 build_7lbd_apps.sh.
 ```  
