@@ -1,6 +1,6 @@
 The main goal when creating 7lbd was to make a way for HPC users to access Windows, with the minimum amount of employee time, Windows infrastructure and expertise.  With 7lbd, the only Microsoft Windows involved is one read-only VM.  There might be thousands of copies of this VM running by thousands of different users on your cluster, but for the HPC staff, they are only maintaining one VM.  This solution has extremely low maintenance overhead, and is highly scalable, but obviously subject to Microsoft Licensing.
 
-At the core of 7lbd is the concept of running Microsoft Windows in a highly isolated environment.  Yes, we give users access to compute on Microsoft Windows, but that is it!  These 7lbd Windows VMs run in a bubble with NO network.  By design, they are completely isolated from everything.  They can 
+At the core of 7lbd is the concept of running Microsoft Windows in a highly isolated environment.  Yes, we give users access to compute on Microsoft Windows, but that is it!  These 7lbd Windows VMs run in a bubble called a network namespace with NO network connectivity to the outside world.  By design, they are completely isolated from everything.  In the articles below, we explain how these Windows VMs can be remotely accessed by users, gain access to all of a logged-in user's files and check out software licenses without having a network interface on a route-able network. 
 
 
 ## Remote Desktop Connectors
