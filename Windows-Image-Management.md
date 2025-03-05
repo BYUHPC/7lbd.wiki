@@ -1,7 +1,3 @@
-# Windows Image Management with 7lbd
-
-## Overview
-
 7lbd simplifies Windows management by utilizing a single base image with temporary, job-specific temporary overlays. This approach ensures that all production Windows VMs start from an identical state, while individual user changes throughout a job are stored in separate overlay file within the `/tmp` directory.  
 
 ## Creating Overlay Files
