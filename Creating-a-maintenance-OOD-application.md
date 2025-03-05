@@ -39,4 +39,4 @@ Note there are a few differences here from the production code for regular users
 ## What if I need network access or Internet for maintenance tasks?
 There are a couple of ways that maintenance tasks can be performed with internet.  The first option ins to use the proxy connector if the necessary network access is limited. For instance you could add proxy connections to the 20 or so Windows Update servers, or to a KMS server to check-in with a Windows activation license server.
 
-If more broad temporary internet access is needed, then it may be easiest to launch the VM elsewhere outside of Open OnDemand and outside the namespace and perform the needed tasks.  
+If more broad temporary internet access is needed, then it may be easiest to launch the VM elsewhere outside of Open OnDemand and outside of a namespace and perform the needed tasks.  For instance, you could copy the VM back to the workstation it was created on.
