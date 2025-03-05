@@ -16,7 +16,7 @@ The Windows image referenced in the `qemu-img` command above should be implement
 - New sessions automatically use the latest image version
 - Previous versions of the base image must be retained until all VMs using them have terminated
 
-## Important Considerations
+## Can overlay files span jobs?
 
 While users could technically create persistent overlay files to use across multiple jobs, this practice is not compatible with the simple, default VM management strategy used in 7lbd.  A VM overlay file is strictly tied to the exact read-only base image that it was created from.  If the base image of an overlay file is updated, when the contents of an old overlay file are merged with this altered base image, there is a high probability that the resulting merge will be corrupt.  
 
