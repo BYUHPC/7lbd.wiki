@@ -1,4 +1,4 @@
-The main goal when creating 7lbd was to make a way for HPC users to access Windows, with the minimum amount of employee time, Windows infrastructure and expertise.  With 7lbd, the only Microsoft Windows involved is one read-only VM.  There might be 10,000 copies of this VM running by 10,000 different users on your cluster, but for the HPC staff, they are only maintaining one VM.  This solution has extremely low maintenance overhead and is highly scalable, but obviously subject to Microsoft Licensing.
+The main goal when creating 7lbd was to make a way for HPC users to access Windows, with the minimum amount of employee time, Windows infrastructure and expertise.  With 7lbd, the only Microsoft Windows involved is one read-only VM.  There might be thousands of copies of this VM running by thousands of different users on your cluster, but for the HPC staff, they are only maintaining one VM.  This solution has extremely low maintenance overhead and is highly scalable, but obviously subject to Microsoft Licensing.
 
 
 
