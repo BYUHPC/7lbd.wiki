@@ -12,7 +12,7 @@ The Guacamole connector provides browser-based access to Windows virtual desktop
 ## Core Components
 
 ### Client Side
-Users access the Windows desktop through a standard web browser. All communication occurs over HTTPS, with authentication enforced by the Open OnDemand server. The client's browser loads Guacamole's JavaScript client to render the Windows desktop interface and transmit user interactions.  This JavaScript client is loaded when the browser loads the index.html file in the 7lbd_apps/public folder.  The client JavaScript files are downloaded and placed in the 7lbd_apps folder as part of the [[7lbd Guacamole build process|Build-and-test-guacamole]]. 
+Users access the Windows desktop through a standard web browser. All communication occurs over HTTPS, with authentication enforced by the Open OnDemand server. A token provided in the view.html.erb on the Open OnDemand card is also required to start the conversation.  The client's browser loads Guacamole's JavaScript client to render the Windows desktop interface and transmit user interactions.  The client JavaScript files are installed as part of the [[7lbd Guacamole build process|Build-and-test-guacamole]]. 
 
 ### Open OnDemand Server
 The Open OnDemand server functions as both the authentication gateway and reverse proxy for the system. It authenticates users with 2FA, allows them to submit and manage Windows VM jobs through a web interface, and securely routes web traffic between the user's browser and compute nodes where the Windows VMs operate.
