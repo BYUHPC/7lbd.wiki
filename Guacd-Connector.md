@@ -1,6 +1,7 @@
 
 # Guacamole Connector
-<img align="right" src="https://github.com/user-attachments/assets/c80958e3-4266-4b68-b7e3-a0707fe18437" width="250">
+![guacd_architecture](https://github.com/user-attachments/assets/57b3f037-e3c3-42cc-a73f-917ad4ac2f50)
+
 
 
 ## Overview
