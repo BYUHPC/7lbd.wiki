@@ -15,7 +15,7 @@ At the core of 7lbd is the concept of running Microsoft Windows in a highly isol
 [[User File Access|User-File-Access]] is handled by a smbd daemon running as the user in the Open OnDemand job.
 
 
-## VM management
+## VM Image Management
 
 [[qemu-overlay-file|qemu-overlay-file]]
 
