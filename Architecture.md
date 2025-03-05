@@ -1,3 +1,7 @@
+The main goal when creating 7lbd was to make a way to allow HPC users to access Windows, with the minimum amount of Windows infrastructure, employee time, and expertise.  With 7lbd, the only Microsoft Windows involved is one read-only VM.  There might be 10,000 copies of this VM running by 10,000 different users on your cluster, but for the HPC staff, they are only maintaining one VM.  This solution has extremely low maintenance overhead and is highly scalable, but obviously subject to Microsoft Licensing.
+
+
+
 ## Remote Desktop Connectors
 [[Remote desktop connectors]] are custom daemons part of 7lbd that run as part of the Open OnDemand job.  They allow incoming connections to the Windows VM that is running inside of a completely isolated network namespace.  
 
