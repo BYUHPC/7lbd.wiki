@@ -8,8 +8,9 @@ Before the network namespace is created for a job, the ISO NETNS Spank plugin op
 
 ### The three connectors:
 
-[[Guacd-Connector|Guacd-Connector]] Web-based RDP
+
 ### 1. Guacamole-Based Web RDP (Browser-Based RDP)
+[[Guacd-Connector|Guacd-Connector]] Web-based RDP
 **Description:**  
 This solution provides a browser-based RDP (Remote Desktop Protocol) connection to Windows-based VMs. Users simply open their browser, click on the Open OnDemand job card, and view the Windows desktop—no additional software is required on their local machine. While it leverages Apache Guacamole’s underlying code, this is not a full Guacamole installation. Instead, a custom, streamlined server-side application is built and installed for this specific environment.
 
