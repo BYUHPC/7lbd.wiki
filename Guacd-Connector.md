@@ -6,7 +6,7 @@
 This article describes the Guacamole connector implementation for the 7lbd project. The 7lbd project offers three different connector options for accessing Windows virtual desktops, with the Guacamole connector being one of these three available methods.
 
 The Guacamole connector provides browser-based access to Windows virtual desktops with good performance through Open OnDemand. 
-![7lbd Guacd Architecture](https://github.com/user-attachments/assets/980c6c49-f27b-4795-b0d8-960470d7f0b6)
+
 
 ## Core Components
 
@@ -36,7 +36,7 @@ When a job is scheduled on a compute node, several integrated components work to
 2. Upon submitting a Windows VM job request, Slurm schedules the job on an available compute node.
 3. The ISO NETNS Spank plugin establishes an isolated network namespace with a randomly assigned communication port for Guacamole.
 4. Within this namespace, the system launches the Windows VM with a temporary overlay file, starts the SMBD server for file access, and initializes the Guacamole connector and guacd apptainer container.
-
+![7lbd Guacd Architecture](https://github.com/user-attachments/assets/980c6c49-f27b-4795-b0d8-960470d7f0b6)
 ### Connection Establishment
 When the user accesses their job through the Open OnDemand interface:
 1. The browser loads Guacamole's client-side JavaScript and receives a session token.
