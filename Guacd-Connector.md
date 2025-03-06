@@ -36,7 +36,7 @@ When a job is scheduled on a compute node, several integrated components work to
 2. Upon submitting a Windows VM job request, Slurm schedules the job on an available compute node.
 3. The ISO NETNS Spank plugin establishes an isolated network namespace with a randomly assigned communication port for Guacamole.
 4. Within this namespace, the system launches the Windows VM with a temporary overlay file, starts the SMBD server for file access, and initializes the Guacamole connector and guacd apptainer container.
-![7lbd Guacd Architecture(1)](https://github.com/user-attachments/assets/cd524792-769c-4eed-8447-f94058435df4)
+![7lbd Guacd Architecture-2](https://github.com/user-attachments/assets/f128f15f-63ed-4ee8-bcb0-80abf27d8cd5)
 ### Connection Establishment
 When the user accesses their job through the Open OnDemand interface:
 1. The browser loads Guacamole's client-side JavaScript and receives a session token.
