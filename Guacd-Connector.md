@@ -1,14 +1,12 @@
 
 # Guacamole Connector
-![guacd_architecture](https://github.com/user-attachments/assets/57b3f037-e3c3-42cc-a73f-917ad4ac2f50)
-
-
 
 ## Overview
 
 This article describes the Guacamole connector implementation for the 7lbd project. The 7lbd project offers three different connector options for accessing Windows virtual desktops, with the Guacamole connector being one of these three available methods.
 
-The Guacamole connector provides browser-based access to Windows virtual desktops with decent lag and performance through Open OnDemand. 
+The Guacamole connector provides browser-based access to Windows virtual desktops with good performance through Open OnDemand. 
+![7lbd Guacd Architecture](https://github.com/user-attachments/assets/980c6c49-f27b-4795-b0d8-960470d7f0b6)
 
 ## Core Components
 
