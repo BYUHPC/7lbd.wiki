@@ -1,50 +1,61 @@
 ### Why are connectors necessary?
-One of the main security features of 7lbd is that all job processes are run in a network namespace with no external routes.  That means that all processes run in a 7lbd Open OnDemand job have a completely separate network stack set up by the ISO NETNS Spank plugin just for that job. These network stacks are 100% independent from each other with their own interfaces, routing tables, nft/iptables rulesets, etc.  They don't share anything with the operating system's network stack running on the host.  At BYU on our 7lbd network namespaces, we do not set up ANY external routes for network traffic to get in our out of a job's network namespace.  This means there is absolutely NO way for ANY cluster or internet network traffic to talk to any of these job processes, and there is absolutely NO way for any job processes to reach out to any network or internet resource.  This means there is no email, no Internet, no DNS, no Active Directory.  Nothing.  The only possible network connectivity for 7lbd job processes is to contact other processes within the same job.  These job processes include our Windows VM, a guacd container, a samba server, and the specially designed connectors written and provided with 7lbd.  There are three provided connectors that specifically allow for remote desktop access to the Windows VM running in namespace.  These are a Guacamole Connector, a noVNC connector for admins, and a oodproxy mTLS connector for direct RDP access.  
+
+One of the main security features of 7lbd is that all job processes run in a network namespace with no external routes. This means that every process running in a 7lbd Open OnDemand job has a completely separate network stack, set up by the ISO NETNS Spank plugin exclusively for that job. These network stacks are 100% independent from one another, each with its own interfaces, routing tables, nft/iptables rulesets, etc. They do not share any elements with the host’s operating system network stack.
+
+At BYU, on our 7lbd network namespaces, we do not set up any external routes for network traffic to get in or out of a job’s network namespace. Consequently, there is absolutely no way for any cluster or internet traffic to communicate with these job processes, and no job process can reach out to any network or internet resource. This means there is no email, no Internet, no DNS, no Active Directory—nothing. The only possible network connectivity for 7lbd job processes is to contact other processes within the same job. These include our Windows VM, a guacd container, a samba server, and the specially designed connectors provided with 7lbd. There are three connectors that specifically allow remote desktop access to the Windows VM running in the namespace: a Guacamole Connector, a noVNC connector for admins, and an oodproxy mTLS connector for direct RDP access.
+
 ![7lbd Connectors(1)](https://github.com/user-attachments/assets/73186751-c4c1-4752-8449-780b8d1a2cf9)
+
 ### How do the connectors work?
-Before the network namespace is created for a job, the ISO NETNS Spank plugin opens 3 sockets and binds a port to each of these sockets.    Any time when Linux opens a file, a socket, or a pipe, the process that calls the "open" command stores a reference to the open item in what is called a file descriptor table.  The operating system associates an integer with each of these open files, sockets, or pipes.  When a process forks, the file descriptor table is inherited by the new process.  In the case of our Slurm job, the ISO NETNS Spank plugin opens a 3 sockets on our public network interface and binds an available port to each of these sockets.  The Spank plugin then finds the file descriptor numbers associated with each of these open ports.  The new network namespace is created for the job, and all of the processes started by the job inherit the file descriptor table from the Spank plugin.  The Open OnDemand job now launches the VM, along with the three remote desktop connectors.  These connector processes inherit that same file descriptor table.  Our connectors are not programmed to listen on an address and port, they are programmed to listen on a file descriptor instead.  The listeners are each assigned a specific file descriptor inside a network namespace.  Those file descriptors have access to the full outside network because they were set up outside the network namespace.  Only our connectors are programmed to listen on file descriptors.  All other software running inside the job have traditional network configurations and programming and don't know how to talk on a file descriptor.  This way we can have complete control of network traffic.  All traffic has to go through our connectors.
 
-## The three connectors:
-This card shows an example job run by an administrator with all 3 connectors enabled.  Normally the VNC Console would not be exposed to regular users.  If connectors are disabled, their connection buttons will not be present on the card. Note that for the "RDP" option, there is a drop-down menu to choose which client software to access RDP.  This is only an option for Linux clients.  Windows clients will use the native MSTSC software, and there is currently no support for the TLS Proxy on a Mac.  We do not have a Mac to develop the browser plugin on.
+Before creating the network namespace for a job, the ISO NETNS Spank plugin opens three sockets and binds an available port to each one. Whenever Linux opens a file, socket, or pipe, the process that calls the "open" command stores a reference to that item in what is known as a file descriptor table. The operating system assigns an integer to each open file, socket, or pipe, and when a process forks, the file descriptor table is inherited by the new process.
+
+In the case of our Slurm job, the ISO NETNS Spank plugin opens three sockets on our public network interface and binds an available port to each. The Spank plugin then retrieves the file descriptor numbers associated with these open ports. Next, the network namespace is created for the job, and all processes started by the job inherit the file descriptor table from the Spank plugin. The Open OnDemand job then launches the VM along with the three remote desktop connectors, which also inherit the same file descriptor table.
+
+Our connectors are not programmed to listen on an address and port; instead, they are programmed to listen on a file descriptor. Each listener is assigned a specific file descriptor inside the network namespace. Because these file descriptors were inherited from a process that was created before the network namespace was created, they have access to the full external network. Only our connectors are programmed to listen on file descriptors; all other software running inside the job uses traditional network configurations and does not know how to communicate via a file descriptor. This design allows us to maintain complete control over network traffic—all traffic must pass through our connectors.
+
+## The Three Connectors
+
+This card shows an example job run by an administrator with all three connectors enabled. Normally, the VNC Console would not be exposed to regular users. If connectors are disabled, their connection buttons will not be present on the card. Note that for the “RDP” option, there is a drop-down menu to choose which client software to use for RDP. This option is available only for Linux clients. Windows clients will use the native MSTSC software, and there is currently no support for the TLS Proxy on a Mac (we do not have a Mac to develop the browser plugin on).
+
 ![7lbd_card](https://github.com/user-attachments/assets/43bcb2b8-ead8-4985-940f-f9d9b71538d2)
-
 
 ### 1. Guacamole-Based Web RDP (Browser-Based RDP)
 [[Guacd Connector Architecture|Guacd-Connector]] 
 
 **Description:**  
-This solution provides a browser-based RDP (Remote Desktop Protocol) connection to Windows-based VMs. Users simply open their browser, click on the Open OnDemand job card, and view the Windows desktop—no additional software is required on their local machine. While it leverages Apache Guacamole’s underlying code, this is not a full Guacamole installation. Instead, a custom, streamlined server-side application is built and installed for this specific environment.
+This solution provides a browser-based RDP (Remote Desktop Protocol) connection to Windows-based VMs. Users simply open their browser, click on the Open OnDemand job card, and view the Windows desktop—no additional software is required on their local machine. While it leverages Apache Guacamole’s underlying code, this is not a full Guacamole installation; instead, a custom, streamlined server-side application is built and installed specifically for this environment.
 
 **Key Points:**  
-- **User Setup:** No additional user-side software installation required.  
+- **User Setup:** No additional user-side software installation is required.  
 - **Server Setup:** Requires building some server-side code and installing the Open OnDemand 7lbd application.  
 - **Integration:** Uses the standard Open OnDemand reverse proxy with no additional configuration changes, similar to other web-based Open OnDemand apps (e.g., JupyterLab, VSCode).  
 - **Ideal Use Case:** General desktop access to Windows VMs with a zero-installation solution, without the overhead of a full Apache Guacamole deployment.
-- **Performance and Features:** Performance is near the level of a dedicated RDP client.  Some features like audio may not be configured.
+- **Performance and Features:** Performance is nearly equivalent to that of a dedicated RDP client; however, some features such as audio may not be configured.
 
 ### 2. VNC Through noVNC (Web-Based Console Access)
 [[VNC Console Connector Architecture|VNC-Console-Connector]] 
 
 **Description:**  
-VNC through noVNC provides direct access to the VM’s console, just like sitting at the VM’s own monitor. This method is particularly useful for system administrators who need to troubleshoot boot issues or interact with the VM at a low level.
+VNC through noVNC provides direct access to the VM’s console, similar to sitting at the VM’s own monitor. This method is particularly useful for system administrators who need to troubleshoot boot issues or interact with the VM at a low level.
 
 **Key Points:**
-- **User Setup:** No additional user-side software; accessed through a web browser.
-- **Server Setup:** Requires installing the 7lbd Open OnDemand app. No modifications to Open OnDemand configuration.
-- **Integration:** Uses the existing websockify and reverse proxy infrastructure, similar to other noVNC-based Open OnDemand apps (e.g., MatLab).
+- **User Setup:** No additional user-side software is required; access is provided through a web browser.
+- **Server Setup:** Requires installing the 7lbd Open OnDemand app with no modifications to the Open OnDemand configuration.
+- **Integration:** Uses the existing websockify and reverse proxy infrastructure, similar to other noVNC-based Open OnDemand apps (e.g., MATLAB).
 - **Ideal Use Case:** Troubleshooting and low-level maintenance of VMs.
-- **Performance:** Noticeable mouse lag.  Not recommended for general use.
+- **Performance:** There may be noticeable mouse lag; not recommended for general use.
 
 ### 3. BYU TLS Proxy (FreeRDP, Remmina, MSTSC)
-[[TLS-Proxy-Connector Architecture |TLS-Proxy-Connector]]
+[[TLS-Proxy-Connector Architecture|TLS-Proxy-Connector]]
 
 **Description:**  
 This method introduces a custom proxy server that allows Remmina, FreeRDP, or MSTSC to connect directly to the VM. It provides greater flexibility and enhanced security options beyond the standard Open OnDemand reverse proxy.
 
 **Key Points:**
-- **User Setup:** Requires an RDP client like FreeRDP, Remmina or MSTSC on Microsoft Windows.  Additionally requires the installation of stunnel and a browser tunnel to manage the connections.
-- **Server Setup:** Install and configure a custom proxy server on the Open OnDemand servers (outside standard Open OnDemand code).
-- **Integration:** Does not alter Open OnDemand code and can tighten security for both this new RDP connection and other applications.
-- **Ideal Use Case:** Enhanced security and flexible RDP access.
-- **Performance and Features:** Performance and features depend on the RDP client used to connect.
+- **User Setup:** Requires an RDP client such as FreeRDP, Remmina, or MSTSC on Microsoft Windows, and additionally requires the installation of stunnel and a browser tunnel to manage the connections.
+- **Server Setup:** Involves installing and configuring a custom proxy server on the Open OnDemand servers (outside standard Open OnDemand code).
+- **Integration:** Does not modify the Open OnDemand code and can enhance security for both this new RDP connection and other applications.
+- **Ideal Use Case:** Provides enhanced security and flexible RDP access.
+- **Performance and Features:** Performance and features depend on the RDP client used for connection.
 - **More Information:** See [xxxx] for details on the custom proxy server and client software.
