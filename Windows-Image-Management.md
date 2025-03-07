@@ -25,7 +25,5 @@ This corruption is not possible for one-time use, job-specific overlay files whe
 
 Also note that the use of a temporary overlay file means there are no repercussions to terminating a job running a VM as long as all work has been saved to a network drive.  There will be no corruption of the OS image when skipping a graceful shutdown and simply killing the qemu-kvm process.  
 
-
-[[Creating-a-maintenance-OOD-application]]
----
-*Last updated: [current_date]*
+### How to maintain VM images
+See this article: [[Creating-a-maintenance-OOD-application]].
