@@ -33,7 +33,3 @@ Also note that using a temporary overlay file means there are no repercussions f
 ## How to Maintain the VM Image
 
 If the image is read-only, how do I perform maintenance on it? See this article: [[Creating-a-maintenance-OOD-application]].
-
----
-
-This version addresses redundancy, grammar issues, and clarity.
