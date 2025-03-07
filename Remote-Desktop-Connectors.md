@@ -14,7 +14,7 @@ In the case of our Slurm job, the ISO NETNS Spank plugin opens three sockets on 
 
 Our 7lbd remote desktop connectors are not programmed to listen on an address and port; instead, they are programmed to listen on a file descriptor.  Because these file descriptors are inherited from a process created before the network namespace was established, they retain full access to the external network. 
 
-For example, this is standard nodejs code to open a socket on port 3000.  If this code were to be run inside of a 7lbd job in the network namespace, it could only be accessed by other job processes.  Sockets are subject to the network stack that they are created under, and the network stack inside the namespace has no routes outside of the namespace.
+For example, this is standard nodejs code to open a socket on port 3000.  If this code were to be run inside of a 7lbd job in the network namespace, it could only be accessed by other job processes.  Sockets are subject to the network stack that they are created under, and the network stack inside the 7lbd job namespace has no external routes.
 ```node.js
 server.listen(3000, '0.0.0.0', () => { console.log('Server is listening on port 3000.'); }); 
 ```
