@@ -18,7 +18,7 @@ For example, this is standard nodejs code to open a socket on port 3000 and list
 ```node.js
 server.listen(3000, '0.0.0.0', () => { console.log('Server is listening on port 3000.'); }); 
 ```
-It is also possible to run the server.listen() command like this.  In this instance, another process has already opened the socket and bound it to a port.  The actual listen call has already been run elsewhere.  In this case, we are just helping the server object know where the existing socket lives by specifying the file descriptor.
+It is also possible to run the server.listen() command like this.  In this instance, another process has already opened the socket and bound it to a port.  The actual listen call has already been run elsewhere.  In the code below, we are just helping the "server" object know where the existing socket lives by giving it a valid file descriptor.
 ```node.js
 server.listen({ fd: myFd }, () => { 
 console.log('Server is listening using the provided file descriptor.'); }); 
