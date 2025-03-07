@@ -12,7 +12,7 @@ Before creating the network namespace for a job, the ISO NETNS Spank plugin open
 
 In the case of our Slurm job, the ISO NETNS Spank plugin opens three sockets on our public network interface and binds an available port to each. The Spank plugin then retrieves the file descriptor numbers associated with these open ports. Next, the network namespace is created for the job, and all processes started by the job inherit the file descriptor table from the Spank plugin. The Open OnDemand job then launches the VM along with the three remote desktop connectors, which also inherit the same file descriptor table.
 
-Our 7lbd remote desktop connectors are not programmed to listen on an address and port; instead, they are programmed to listen on a file descriptor.  Because these file descriptors are inherited from a process created before the network namespace was established, they retain access to the full external network. These connectors are the only processes inside the network namespace that are programmed to listen on file descriptors; all other software running inside the job uses traditional network configurations and do not know how to communicate via a file descriptor. This design allows us to maintain complete control over network traffic—all traffic must pass through our connectors.
+Our 7lbd remote desktop connectors are not programmed to listen on an address and port; instead, they are programmed to listen on a file descriptor.  Because these file descriptors are inherited from a process created before the network namespace was established, they retain access to the full external network. 
 
 For example, this is standard nodejs code to open a socket on port 3000 and listen from all addresses.
 ```node.js
@@ -23,7 +23,7 @@ It is also possible to run the server.listen() command like this.  In this insta
 server.listen({ fd: myFd }, () => { 
 console.log('Server is listening using the provided file descriptor.'); }); 
 ```
-
+These connectors are the only processes inside the network namespace that are programmed to listen on file descriptors; all other software running inside the job uses traditional network configurations and do not know how to communicate via a file descriptor. This design allows us to maintain complete control over network traffic—all traffic must pass through our connectors.
 ## The Three Connectors
 
 This card shows an example job run by an administrator with all three connectors enabled. Normally, the VNC Console would not be exposed to regular users. If connectors are disabled, their connection buttons will not be present on the card. Note that for the “RDP” option, there is a drop-down menu to choose which client software to use for RDP. This option is available only for Linux clients. Windows clients will use the native MSTSC software, and there is currently no support for the TLS Proxy on a Mac (we do not have a Mac to develop the browser plugin on).
