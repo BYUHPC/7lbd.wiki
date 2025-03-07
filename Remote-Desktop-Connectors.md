@@ -61,8 +61,8 @@ VNC through noVNC provides direct access to the VM’s console, similar to sitti
 - **Ideal Use Case:** Troubleshooting and low-level maintenance of VMs.
 - **Performance:** There may be noticeable mouse lag; not recommended for general use.
 
-### 3. BYU TLS Proxy (FreeRDP, Remmina, MSTSC)
-[[TLS-Proxy-Connector Architecture|TLS-Proxy-Connector]]
+### 3. oodproxy mTLS (FreeRDP, Remmina, MSTSC)
+[[oodproxy mTLS Architecture|oodproxy mTLS Connector]]
 
 **Description:**  
 This method introduces a custom proxy server that allows Remmina, FreeRDP, or MSTSC to connect directly to the VM. It provides greater flexibility and enhanced security options beyond the standard Open OnDemand reverse proxy.
