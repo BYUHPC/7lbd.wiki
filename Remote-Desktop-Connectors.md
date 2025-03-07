@@ -12,7 +12,7 @@ Before creating the network namespace for a job, the ISO NETNS Spank plugin open
 
 In the case of our Slurm job, the ISO NETNS Spank plugin opens three sockets on our public network interface and binds an available port to each. The Spank plugin then retrieves the file descriptor numbers associated with these open ports. Next, the network namespace is created for the job, and all processes started by the job inherit the file descriptor table from the Spank plugin. The Open OnDemand job then launches the VM along with the three remote desktop connectors, which also inherit the same file descriptor table.
 
-Our 7lbd remote desktop connectors are not programmed to listen on an address and port; instead, they are programmed to listen on a file descriptor.  Because these file descriptors are inherited from a process created before the network namespace was established, they retain access to the full external network. 
+Our 7lbd remote desktop connectors are not programmed to listen on an address and port; instead, they are programmed to listen on a file descriptor.  Because these file descriptors are inherited from a process created before the network namespace was established, they retain full access to the external network. 
 
 For example, this is standard nodejs code to open a socket on port 3000 and listen from all addresses.
 ```node.js
