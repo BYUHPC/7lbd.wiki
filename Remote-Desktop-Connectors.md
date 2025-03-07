@@ -28,9 +28,7 @@ server.listen({ fd: myFd }, () => {
 
 These connectors are the only processes inside the network namespace that are programmed to listen on file descriptors; all other software running inside the job uses traditional network configurations and does not know how to communicate via a file descriptor. This design allows us to maintain complete control over network traffic—all traffic must pass through our connectors.
 
----
 
-These changes address minor grammatical issues (like the missing verb in the second sentence and subject-verb agreement) and enhance clarity without altering the technical meaning.
 ## The Three Connectors
 
 This card shows an example job run by an administrator with all three connectors enabled. Normally, the VNC Console would not be exposed to regular users. If connectors are disabled, their connection buttons will not be present on the card. Note that for the “RDP” option, there is a drop-down menu to choose which client software to use for RDP. This option is available only for Linux clients. Windows clients will use the native MSTSC software, and there is currently no support for the TLS Proxy on a Mac (we do not have a Mac to develop the browser plugin on).
