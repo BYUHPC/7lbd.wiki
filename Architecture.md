@@ -14,5 +14,8 @@ At the core of 7lbd is the concept of running Microsoft Windows in a highly isol
 ## VM Image Management
 In production, VMs are read-only and use temporary overlay files. See [[Windows Image Management|Windows-Image-Management]] for more information. For regular VM maintenance tasks, see the article on [[creating a maintenance OOD application for 7lbd|Creating-a-maintenance-OOD-application]].
 
+## Accessing software license servers
+The solution to accessing network license servers from a 7lbd VM is through another connector.  Similar to how the 3 remote desktop connectors provide access to inbound desktop connections, the [[THE OTHER CONNECTOR]] provides outbound access to license servers.
+
 ## Windows licensing
 Microsoft licensing is a highly complex topic. It can sometimes take weeks or even months to get Microsoft licensing questions answered by your institution, a reseller, or Microsoft. We highly recommend starting licensing conversations very early in the planning and installation process. You are licensing Windows 11 VMs that will be used by a single remote user and run on a non-licensed Linux host. This can be accomplished without requiring any Microsoft Server licenses or licensing any server cores. These Windows 11 licenses might not be covered under your campus agreement and may need to be purchased separately to supplement your existing licensing. Typically, options are available on a per-VM or per-named-user, per-year basis.
