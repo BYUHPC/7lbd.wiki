@@ -12,5 +12,5 @@ The next section of the installation guide, "[[Get Windows jobs running in Open 
 After running a VM as a job on your cluster, the next step is to make the VM useful to your users over the long term. This involves configuring user file access, activating Windows, and installing any necessary software.
 
 ### TLS Proxy
-If your users want to access 7lbd Windows desktops directly from a native RDP client (such as Remmina, FreeRDP, or MSTSC), this is possible using BYU's TLS Proxy for Open OnDemand. This solution requires a custom server, an additional Slurm Spank plugin, and code executed as part of the OnDemand job to ensure secure access. Additionally, users will need a browser plugin on their client computers to manage the proxy tunnels and launch their RDP software via the tunnel.
+If your users want to access 7lbd Windows desktops directly from a native RDP client (such as Remmina, FreeRDP, or MSTSC), this is possible using BYU's spank_oodproxy for Open OnDemand. This solution requires a custom server, an additional Slurm Spank plugin, and code executed as part of the OnDemand job to enable access. Additionally, users will need a browser plugin on their client computers to manage the proxy tunnels and launch their RDP software via the tunnel.
 ```
