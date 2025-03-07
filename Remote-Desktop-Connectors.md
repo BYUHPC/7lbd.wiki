@@ -14,6 +14,16 @@ In the case of our Slurm job, the ISO NETNS Spank plugin opens three sockets on 
 
 Our connectors are not programmed to listen on an address and port; instead, they are programmed to listen on a file descriptor. Each listener is assigned a specific file descriptor inside the network namespace. Because these file descriptors were inherited from a process that was created before the network namespace was created, they have access to the full external network. Only our connectors are programmed to listen on file descriptors; all other software running inside the job uses traditional network configurations and does not know how to communicate via a file descriptor. This design allows us to maintain complete control over network traffic—all traffic must pass through our connectors.
 
+For example, this is standard nodejs code to open a socket on port 3000 and listen from all addresses.
+```node.js
+server.listen(3000, '0.0.0.0', () => { console.log('Server is listening on port 3000.'); }); 
+```
+It is also possible to run the server.listen() command like this.  In this instance, another process has already opened the socket and bound it to a port.  The actual listen call has already been run elsewhere.  In this case, we are just helping the server object know where the existing socket lives by specifying the file descriptor.
+```node.js
+server.listen({ fd: myFd }, () => { 
+console.log('Server is listening using the provided file descriptor.'); }); 
+```
+
 ## The Three Connectors
 
 This card shows an example job run by an administrator with all three connectors enabled. Normally, the VNC Console would not be exposed to regular users. If connectors are disabled, their connection buttons will not be present on the card. Note that for the “RDP” option, there is a drop-down menu to choose which client software to use for RDP. This option is available only for Linux clients. Windows clients will use the native MSTSC software, and there is currently no support for the TLS Proxy on a Mac (we do not have a Mac to develop the browser plugin on).
