@@ -1,6 +1,3 @@
-Below is the updated version of the markdown article with suggested corrections applied:
-
-```markdown
 The main goal in creating 7lbd was to provide HPC users with access to Windows while minimizing the required staff time, Windows infrastructure, and expertise. With 7lbd, the only Microsoft Windows component is a single read-only VM. Although there may be thousands of copies of this VM running for different users on your cluster, HPC staff only need to maintain one VM. This solution offers extremely low maintenance overhead and high scalability, although it is subject to Microsoft licensing.
 
 At the core of 7lbd is the concept of running Microsoft Windows in a highly isolated environment. Yes, we provide users with access to computing on Microsoft Windows—but that's all! These 7lbd Windows VMs run in an isolated network namespace with no connectivity to the outside world. By design, they are completely isolated. In the articles below, we explain how users can remotely access these Windows VMs, access all files belonging to the logged-in user, and check out software licenses even without a network interface on a routable network. Users will not have access to the Internet, printers, or any other network or Internet resource—they will have access only to locally installed software and their files.
@@ -19,4 +16,3 @@ In production, VMs are read-only and use temporary overlay files. See [[Windows 
 
 ## Windows licensing
 Microsoft licensing is a highly complex topic. It can sometimes take weeks or even months to get Microsoft licensing questions answered by your institution, a reseller, or Microsoft. We highly recommend starting licensing conversations very early in the planning and installation process. You are licensing Windows 11 VMs that will be used by a single remote user and run on a non-licensed Linux host. This can be accomplished without requiring any Microsoft Server licenses or licensing any server cores. These Windows 11 licenses might not be covered under your campus agreement and may need to be purchased separately to supplement your existing licensing. Typically, options are available on a per-VM or per-named-user, per-year basis.
-```
