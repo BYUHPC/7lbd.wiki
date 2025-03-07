@@ -6,24 +6,20 @@ In our 7lbd network namespaces, we do not set up any external routes for network
 
 ![7lbd Connectors(1)](https://github.com/user-attachments/assets/73186751-c4c1-4752-8449-780b8d1a2cf9)
 
-The text is mostly clear and technically accurate. I have a few minor suggestions for clarity, grammar, and style:
-
----
-Before creating the network namespace for a job, the ISO NETNS Spank plugin opens three sockets and binds an available port to each one. 
 ### How do the connectors work?
 To understand how 7lbd connectors work, we first need to understand how file descriptors work in Linux.  Whenever Linux opens a file, socket, or pipe, the process that calls the "open" command stores a reference to that item in what is known as a file descriptor table. Each entry in the file descriptor table contains an integer, followed by additional information to describe the location of the open resource.  The most important behavior of file descriptors for our discussion is that when a process forks, the child process inherits the parent's file descriptor table.  That means that the child process can access all files, sockets or pipes that the parent process had open. 
 
-In the case of our Slurm job, the ISO NETNS Spank plugin opens three sockets on our public network interface and binds an available port to each. The Spank plugin then retrieves the file descriptor numbers associated with these open ports. Next, the network namespace is created for the job, and all processes started by the job inherit the file descriptor table from the Spank plugin. The Open OnDemand job then launches the VM along with the three remote desktop connectors, which also inherit the same file descriptor table.
+In the case of our 7lbd Slurm job, the ISO NETNS Spank plugin opens three sockets on our public network interface and binds an available port to each. The Spank plugin then retrieves the file descriptor numbers associated with these open ports. Next, the network namespace is created for the job, and all processes started by the job inherit the file descriptor table from the Spank plugin. That means when the Open OnDemand job launches the VM along with the three remote desktop connectors, all of these processes inherit the same file descriptor table.
 
-There is no way for a process created inside the 7lbd network namespace to open a socket that can talk outside the namespace.  Sockets are subject to the network stack under which they are created, and the network stack inside the 7lbd namespace has no external routes.  This is why our 7lbd remote desktop connectors are not programmed to open a socket and listen on an address and port; instead, they are programmed to listen on a file descriptor. Because these file descriptors are inherited from a process created before the network namespace was established, they retain full access to the external network.
+There is no way for a process created inside the 7lbd network namespace to open a socket that can talk outside the namespace.  Sockets are subject to the network stack under which they are created, and the network stack inside the 7lbd namespace has no external routes.  This is why our 7lbd remote desktop connectors are not programmed to open a socket and listen on an address and port; instead, they are programmed to listen on an inherited file descriptor. Because these file descriptors are inherited from a process created before the network namespace was established, they retain full access to the external network.
 
 For example, consider the following standard Node.js code to open a socket on port 3000. 
 ```node.js
 server.listen(3000, '0.0.0.0', () => { console.log('Server is listening on port 3000.'); }); 
 ```
-If this code were to be run inside a 7lbd job in the network namespace, the listener could only be accessed by other job processes.   That is why the ISO NETNS Spank plugin opens these sockets and binds
+If this code were to be run inside a 7lbd job in the network namespace, the listener could only be accessed by other job processes.   That is why the ISO NETNS Spank plugin opens the needed sockets and binds them to ports before the network namespace is created.
 
-It is also possible to run the `server.listen()` command like this. In this instance, another process has already opened the socket and bound it to a port; the actual listen call has already been run elsewhere. In the code below, we are simply helping the "server" object know where the existing socket lives by providing it with a valid file descriptor. If that inherited file descriptor points to a socket that was created outside of the network namespace, then it will be able to communicate externally.
+Now, consider the `server.listen()` command below. In this instance, another process has already opened the socket and bound it to a port; the actual listen call has already been run elsewhere. In the code below, we are simply helping the "server" object know where the existing socket lives by providing it with a valid file descriptor. If that inherited file descriptor points to a socket that was created outside of the network namespace, then it will be able to communicate externally.
 ```node.js
 server.listen({ fd: myFd }, () => { 
   console.log('Server is listening using the provided file descriptor.'); 
