@@ -8,7 +8,7 @@ When executed through Open OnDemand, the following command runs within each Slur
 qemu-img create -f qcow2 -b /apps/directory/containing/symlink_to_windows_image.qcow2 -F qcow2 /temp/location/for/overlay_image.qcow2
 ```
 This overlay file starts out very small, and will grow in size as a user makes changes to the VM or copies files to the local hard drive of the VM.
-## Base Image Management
+## Base Image File Management
 
 The Windows image referenced in the `qemu-img` command above should be implemented as a symbolic link. This implementation enables base image updates without disrupting active VM sessions. QEMU only reads the base image file descriptor when `qemu-kvm` initializes, meaning:
 
