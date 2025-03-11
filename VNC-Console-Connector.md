@@ -12,7 +12,7 @@ Setting `ws_console_enabled=1` enables VNC access, while `vnc=0`:
 - Removes VNC button from job card interface
 
 ## Connection Architecture
-The VM Console connector 
+The VM Console connector connects to the qemu console using the built-in noVNC client that is part of Open OnDemand.  The VNC Connector script calls websockify and accepts incoming connections on a file descriptor inherited from the Spank ISO NetNS plugin.  It talks to the Windows VM running on qemu through a Unix socket.
 
 ![7lbd VM Console Connectors(1)](https://github.com/user-attachments/assets/9cca290c-921b-4fe9-a9ac-d55eefb38a73)
 
