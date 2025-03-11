@@ -13,7 +13,8 @@ Below is a revised version with corrections and improved consistency:
 - User files on the host node are available through an integrated Samba server.
 - Access to the network namespace is provided only for an incoming Guacamole connection or from an RDP client accessed through the [[custom proxy|spank_oodproxy]].
 
-## Demos
+## Connector Demos
+See what the user experience looks like
 [[Guacamole demo]]
 - Web-based RDP for speed and convenience
 
