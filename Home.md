@@ -1,6 +1,3 @@
-Below is a revised version with corrections and improved consistency:
-
----
 
 <img align="right" src="https://github.com/user-attachments/assets/343c6666-e3a0-4ce4-94ab-fc391e4f1b1f" width="250">
 
