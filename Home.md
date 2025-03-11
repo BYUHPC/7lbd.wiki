@@ -10,11 +10,12 @@
 - User files on the host node are available through an integrated Samba server.
 - Access to the network namespace is provided only for an incoming Guacamole connection or from an RDP client accessed through the [[custom proxy|spank_oodproxy]].
 
+
 ## Connector Demos
 Short demonstration of the user experience for each client connector
 | Guacamole | VM Console | oodproxy RDP |
 |---------|------------|--------------|
-| [![guac_thumbnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)](Guacamole%20demo) | [![vm_console_thumnail](https://github.com/user-attachments/assets/3da2d86d-5673-4733-81d2-1cf783aa8cd3)](oodproxy%20RDP%20demo)| [*Image placeholder*](VM%20Console%20demo) |  
+| [![guac_thumbnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)](Guacamole%20demo) | [![vm_console_thumnail](https://github.com/user-attachments/assets/3da2d86d-5673-4733-81d2-1cf783aa8cd3)](oodproxy%20RDP%20demo)| [![oodproxy_rdp_thumnail](https://github.com/user-attachments/assets/4655cec5-00c5-4c99-99d3-07ef08336a86)](VM%20Console%20demo) |  
 | [[Guacamole demo]]<br>Web-based RDP for speed and convenience | [[VM Console demo]]<br>Web-based VNC console for administrators | [[oodproxy RDP demo]]<br>Direct RDP ac
 cess through a custom proxy |
 
