@@ -63,3 +63,14 @@ The system implements multiple security layers:
 - Token required to start conversation with 7lbd connector
 - Temporary overlay files ensure VM instances start fresh for each session.
 - The ISO NETNS Spank Plugin temporarily elevates privileges in the job only for essential administrative components.  Users cannot run code with elevated privileges.
+
+## Configuration
+
+Enable/disable Guacamole access in `before.sh.erb`:
+```bash
+export guacd_rdp_enabled=1
+```
+
+Setting `guacd_rdp_enabled=1` enables Guacamole client access, while `enabled=0`:
+- Disables guacd_rdp.sh script from running as part of the Open OnDemand job
+- Removes "Web" button from job card interface
