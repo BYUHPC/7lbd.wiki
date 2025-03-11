@@ -15,7 +15,7 @@ Below is a revised version with corrections and improved consistency:
 
 ## Connector Demos
 
-| Web RDP | VM Console | oodproxy RDP |
+| Guacamole | VM Console | oodproxy RDP |
 |---------|------------|--------------|
 | [![guac_thumbnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)](Guacamole%20demo) | [*Image placeholder*](VM%20Console%20demo) | [*Image placeholder*](oodproxy%20RDP%20demo) |
 | [[Guacamole demo]]<br>Web-based RDP for speed and convenience | [[VM Console demo]]<br>Web-based VNC console for administrators | [[oodproxy RDP demo]]<br>Direct RDP access through a custom proxy |
