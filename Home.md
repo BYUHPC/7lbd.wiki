@@ -11,20 +11,17 @@ Below is a revised version with corrections and improved consistency:
 - Utilizes [[3 different methods to deliver a desktop|Remote-Desktop-Connectors]]: web-based RDP for speed and convenience, web-based VNC console access intended for systems administrators, and direct RDP access through standard RDP clients via a [[custom proxy|spank_oodproxy]] for maximum performance and utility.
 - The Windows VM, desktop visualization processes, and the integrated Samba server all run in a network namespace, limiting job network traffic to job processes only.
 - User files on the host node are available through an integrated Samba server.
-- Access to the network namespace is provided only for an incoming Guacamole connection or from an RDP client accessed through the [[custom proxy|spank_oodproxy]].
+- Access to the network namespace is provided only for an incoming Guacamole connection or from an RDP client accessed through the [[custom pr
+
+oxy|spank_oodproxy]].
 
 ## Connector Demos
-See what the user experience looks like
 
-[[Guacamole demo]]
-![guac_thumnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)
-- Web-based RDP for speed and convenience
-
-[[VM Console demo]]
-- Web-based VNC console for administrators
- 
-[[oodproxy RDP demo]]
-- Direct RDP access through a custom proxy
+| Demo | Preview |
+|------|---------|
+| [[Guacamole demo]]<br>Web-based RDP for speed and convenience | [![guac_thumbnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)](Guacamole%20demo) |
+| [[VM Console demo]]<br>Web-based VNC console for administrators | [*Image placeholder*](VM%20Console%20demo) |
+| [[oodproxy RDP demo]]<br>Direct RDP access through a custom proxy | [*Image placeholder*](oodproxy%20RDP%20demo) |
 
 ## Getting Started
 The [[getting started guide|Getting Started]] provides a high-level summary of the installation process, giving you an idea of what to expect to get 7lbd running without having to read through the [[Installation Guide|Installation-Guide]]. The installation process consists of many steps, and this guide offers a bird's-eye view of what to expect.
