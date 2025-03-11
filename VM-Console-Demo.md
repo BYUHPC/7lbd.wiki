@@ -3,5 +3,5 @@
 
 Learn about the 3 [[remote desktop connectors|Remote-Desktop-Connectors]]
 
-Learn specifically about the [[Guacamole-based RDP connector|Guacd-Connector]].
+Learn specifically about the [[VNC Console connector|VNC-Console-Connector]].
 
