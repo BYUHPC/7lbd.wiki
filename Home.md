@@ -11,9 +11,7 @@ Below is a revised version with corrections and improved consistency:
 - Utilizes [[3 different methods to deliver a desktop|Remote-Desktop-Connectors]]: web-based RDP for speed and convenience, web-based VNC console access intended for systems administrators, and direct RDP access through standard RDP clients via a [[custom proxy|spank_oodproxy]] for maximum performance and utility.
 - The Windows VM, desktop visualization processes, and the integrated Samba server all run in a network namespace, limiting job network traffic to job processes only.
 - User files on the host node are available through an integrated Samba server.
-- Access to the network namespace is provided only for an incoming Guacamole connection or from an RDP client accessed through the [[custom pr
-
-oxy|spank_oodproxy]].
+- Access to the network namespace is provided only for an incoming Guacamole connection or from an RDP client accessed through the [[custom proxy|spank_oodproxy]].
 
 ## Connector Demos
 
