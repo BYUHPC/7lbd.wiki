@@ -71,6 +71,6 @@ Enable/disable Guacamole access in `before.sh.erb`:
 export guacd_rdp_enabled=1
 ```
 
-Setting `guacd_rdp_enabled=1` enables Guacamole client access, while `enabled=0`:
+Setting `guacd_rdp_enabled=1` enables Guacamole client access, while `guacd_rdp_enabled=0`:
 - Disables guacd_rdp.sh script from running as part of the Open OnDemand job
 - Removes "Web" button from job card interface
