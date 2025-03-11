@@ -1,1 +1,2 @@
-![vm_console](https://github.com/user-attachments/assets/bca2195f-df50-461f-a7ef-9d5edc70cfd5)
+
+![vm_console2](https://github.com/user-attachments/assets/017b475e-a392-4dc1-b051-00ac3afe406e)
