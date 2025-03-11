@@ -14,7 +14,7 @@ Below is a revised version with corrections and improved consistency:
 - Access to the network namespace is provided only for an incoming Guacamole connection or from an RDP client accessed through the [[custom proxy|spank_oodproxy]].
 
 ## Connector Demos
-
+Short demonstration of the user experience for each client connector
 | Guacamole | VM Console | oodproxy RDP |
 |---------|------------|--------------|
 | [![guac_thumbnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)](Guacamole%20demo) | [*Image placeholder*](VM%20Console%20demo) | [*Image placeholder*](oodproxy%20RDP%20demo) |
