@@ -11,7 +11,10 @@ Setting `ws_console_enabled=1` enables VNC access, while `vnc=0`:
 - Disables websockify service from running as part of the Open OnDemand job
 - Removes VNC button from job card interface
 
-![7lbd VM Console Connectors](https://github.com/user-attachments/assets/f34aa58a-35c1-461b-afa3-f83fb11c6560)
+## Connection Architecture
+The VM Console connector 
+
+![7lbd VM Console Connectors(1)](https://github.com/user-attachments/assets/9cca290c-921b-4fe9-a9ac-d55eefb38a73)
 
 
 ## Authentication & Security
