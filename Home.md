@@ -15,8 +15,13 @@ Below is a revised version with corrections and improved consistency:
 
 ## Demos
 [[Guacamole demo]]
+- Web-based RDP for speed and convenience
+
 [[VM Console demo]]
+- Web-based VNC console for administrators
+ 
 [[oodproxy RDP demo]]
+- Direct RDP access through a custom proxy
 
 ## Getting Started
 The [[getting started guide|Getting Started]] provides a high-level summary of the installation process, giving you an idea of what to expect to get 7lbd running without having to read through the [[Installation Guide|Installation-Guide]]. The installation process consists of many steps, and this guide offers a bird's-eye view of what to expect.
