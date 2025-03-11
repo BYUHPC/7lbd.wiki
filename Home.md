@@ -14,8 +14,9 @@
 Short demonstration of the user experience for each client connector
 | Guacamole | VM Console | oodproxy RDP |
 |---------|------------|--------------|
-| [![guac_thumbnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)](Guacamole%20demo) | [*Image placeholder*](VM%20Console%20demo) | [*Image placeholder*](oodproxy%20RDP%20demo) |
-| [[Guacamole demo]]<br>Web-based RDP for speed and convenience | [[VM Console demo]]<br>Web-based VNC console for administrators | [[oodproxy RDP demo]]<br>Direct RDP access through a custom proxy |
+| [![guac_thumbnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)](Guacamole%20demo) | [*Image placeholder*](VM%20Console%20demo) | [![vm_console_thumnail](https://github.com/user-attachments/assets/3da2d86d-5673-4733-81d2-1cf783aa8cd3)](oodproxy%20RDP%20demo) |
+| [[Guacamole demo]]<br>Web-based RDP for speed and convenience | [[VM Console demo]]<br>Web-based VNC console for administrators | [[oodproxy RDP demo]]<br>Direct RDP ac
+cess through a custom proxy |
 
 ## Getting Started
 The [[getting started guide|Getting Started]] provides a high-level summary of the installation process, giving you an idea of what to expect to get 7lbd running without having to read through the [[Installation Guide|Installation-Guide]]. The installation process consists of many steps, and this guide offers a bird's-eye view of what to expect.
