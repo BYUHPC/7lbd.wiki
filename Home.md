@@ -15,7 +15,9 @@ Below is a revised version with corrections and improved consistency:
 
 ## Connector Demos
 See what the user experience looks like
+
 [[Guacamole demo]]
+![guac_thumnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)
 - Web-based RDP for speed and convenience
 
 [[VM Console demo]]
