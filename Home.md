@@ -13,6 +13,11 @@ Below is a revised version with corrections and improved consistency:
 - User files on the host node are available through an integrated Samba server.
 - Access to the network namespace is provided only for an incoming Guacamole connection or from an RDP client accessed through the [[custom proxy|spank_oodproxy]].
 
+## Demos
+[[Guacamole demo]]
+[[VM Console demo]]
+[[oodproxy RDP demo]]
+
 ## Getting Started
 The [[getting started guide|Getting Started]] provides a high-level summary of the installation process, giving you an idea of what to expect to get 7lbd running without having to read through the [[Installation Guide|Installation-Guide]]. The installation process consists of many steps, and this guide offers a bird's-eye view of what to expect.
 
