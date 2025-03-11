@@ -14,7 +14,7 @@
 Short demonstration of the user experience for each client connector
 | Guacamole | VM Console | oodproxy RDP |
 |---------|------------|--------------|
-| [![guac_thumbnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)](Guacamole%20demo) | [*Image placeholder*](VM%20Console%20demo) | [![vm_console_thumnail](https://github.com/user-attachments/assets/3da2d86d-5673-4733-81d2-1cf783aa8cd3)](oodproxy%20RDP%20demo) |
+| [![guac_thumbnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)](Guacamole%20demo) | [![vm_console_thumnail](https://github.com/user-attachments/assets/3da2d86d-5673-4733-81d2-1cf783aa8cd3)](oodproxy%20RDP%20demo)| [*Image placeholder*](VM%20Console%20demo) |  
 | [[Guacamole demo]]<br>Web-based RDP for speed and convenience | [[VM Console demo]]<br>Web-based VNC console for administrators | [[oodproxy RDP demo]]<br>Direct RDP ac
 cess through a custom proxy |
 
