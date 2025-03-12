@@ -49,7 +49,8 @@ There are several options for activating Windows licensing.  There are Enterpris
 ### Software installation
 Install all necessary software.  Make sure to log in as user1 and launch all of the software and have sane defaults as part of the image.  This will speed up logins and software load times if this has already been done.
 
-## TLS Proxy
-### Install the TLS Proxy
-### Enable TLS Proxy support in 7lbd
+## spank_oodproxy
+WIP
+### Install the spank_oodproxy
+### Enable spank_oodproxy support in 7lbd
 
