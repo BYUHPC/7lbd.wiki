@@ -36,7 +36,7 @@ When a job is scheduled on a compute node, several integrated components work to
 ### Session Initialization
 1. The user authenticates to Open OnDemand with 2FA credentials.
 2. Upon submitting a Windows VM job request, Slurm schedules the job on an available compute node.
-3. The ISO NETNS Spank plugin establishes an isolated network namespace with a randomly assigned communication port for Guacamole.
+3. The spank_iso_netns plugin establishes an isolated network namespace with a randomly assigned communication port for Guacamole.
 4. Within this namespace, the system launches the Windows VM with a temporary overlay file, starts the SMBD server for file access, and initializes the Guacamole connector and guacd apptainer container.
 ![7lbd Guacd Architecture-2(1)](https://github.com/user-attachments/assets/1984f2c9-8ab3-4ddd-9d68-afdccefdd254)
 ### Connection Establishment
@@ -62,7 +62,7 @@ The system implements multiple security layers:
 - Guacd port 4822 is never exposed to network (remains inside network namespace)
 - Token required to start conversation with 7lbd connector
 - Temporary overlay files ensure VM instances start fresh for each session.
-- The ISO NETNS Spank Plugin temporarily elevates privileges in the job only for essential administrative components.  Users cannot run code with elevated privileges.
+- The spank_iso_netns plugin temporarily elevates privileges in the job only for essential administrative components.  Users cannot run code with elevated privileges.
 
 ## Configuration
 
