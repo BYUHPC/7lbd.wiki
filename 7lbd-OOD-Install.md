@@ -23,7 +23,7 @@ export tls_proxy_enabled=1
 ```
 qemu-img create -f qcow2 -b /apps/.vd/latest.qcow2 -F qcow2 ${JOB_TMP_DIR}/overlay_image.qcow2
 ```
-- Update the qemu-kvm section of the script.sh.erb with your settings.  Your code may be similar to what we used, but differences are expected.  See the article on [[qemu kvm parameters|qemu‐kvm-command-line]] for more discussion.  This part of the code looks like this:
+- Update the qemu-kvm section of the script.sh.erb with your settings.  Your code may be similar to what we used, but differences are expected.  See the article on [[qemu kvm parameters|qemu kvm command line]] for more discussion.  This part of the code looks like this:
 ```
 # Launch QEMU
 /usr/libexec/qemu-kvm \
