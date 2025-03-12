@@ -27,7 +27,7 @@ The following should apply if these steps are completed correctly:
 - Samba will be accessible from the VM in the network namespace
 
 ### Install ISO NETNS Spank Plugin
-Install, configure, and test the [[ISO NETNS plugin|ISO NETNS plugin]] to create a network namespace for Slurm jobs.
+Install, configure, and test the [[spank_iso_netns plugin|(https://github.com/BYUHPC/spank_iso_netns)]] to create a network namespace for Slurm jobs.
 
 ### Install 7lbd to Open OnDemand
 [[Installing the 7lbd Open OnDemand application| 7lbd OOD Install]] is similar to most other OOD applications; copy the files to the web server and customize the scripts to your HPC center.  The above instructions discuss each of the the 7lbd OOD application files like before.sh.erb that will definitely need customization.
