@@ -19,6 +19,7 @@ The following prerequisites in "Build and test a Windows VM" relate to the initi
 - Open OnDemand.  Tested with both versions 3.x and 4.x
 - Slurm scheduler
 - Ability to install Slurm spank plugins
+- socat **>= 1.8.0**
 
 ## Windows Customizations
 
