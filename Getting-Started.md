@@ -9,7 +9,7 @@ The first section of the installation guide, "[[Build and test a Windows VM|Inst
 The next section of the installation guide, "[[Get Windows jobs running in Open OnDemand|Installation-Guide#get-windows-jobs-running-in-open-ondemand]]", explains how to run these VMs as Open OnDemand jobs in Slurm while incorporating essential security measures. In this stage, you will configure the 7lbd jobs to run in a network namespace using the [[spank_iso_netns plugin|https://github.com/BYUHPC/spank_iso_netns]]. You will also install the 7lbd app in Open OnDemand and begin running test jobs. This section focuses on ensuring that the Guacamole and noVNC connectors function properly.
 
 ### Windows Customizations
-After running a VM as a job on your cluster, the next step is to make the VM useful to your users to get work done. This involves configuring user file access, activating Windows, and installing any necessary software.
+After running a VM as a job on your cluster, the [[next step|Installation-Guide#windows-customizations]] is to make the VM useful to your users to get work done. This involves configuring user file access, activating Windows, and installing any necessary software.
 
 ### oodproxy
 If your users want to access 7lbd Windows desktops directly from a native RDP client (such as Remmina, FreeRDP, or MSTSC), this is possible using BYU's spank_oodproxy solution for Open OnDemand. This solution requires a custom proxy server, the spank_oodproxy plugin, and the 7lbd oodproxy mTLS connector. Additionally, users will need a browser plugin on their client computers to manage the proxy tunnels and launch their RDP software through the tunnel.
