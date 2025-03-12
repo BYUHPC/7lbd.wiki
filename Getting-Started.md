@@ -11,6 +11,6 @@ The next section of the installation guide, "[[Get Windows jobs running in Open 
 ### Windows Customizations
 After running a VM as a job on your cluster, the [[next step|Installation-Guide#windows-customizations]] is to make the VM useful to your users to get work done. This involves configuring user file access, activating Windows, and installing any necessary software.
 
-### Direct access through spank_oodproxy (optional)
+### Proxy access from RDP clients (optional)
 If your users want to access 7lbd Windows desktops directly from a native RDP client (such as Remmina, FreeRDP, or MSTSC), this option is possible using BYU's [[spank_oodproxy|https://github.com/BYUHPC/spank_oodproxy]] solution for Open OnDemand. This solution requires a custom proxy server, the spank_oodproxy plugin, and the 7lbd oodproxy mTLS connector. Additionally, users will need a browser plugin on their client computers to manage the proxy tunnels and launch their RDP software through the tunnel.
 ```
