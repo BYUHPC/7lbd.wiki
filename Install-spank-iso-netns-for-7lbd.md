@@ -11,3 +11,4 @@ Download and compile the spank_iso_netns.c plugin as per the [[plugin's instruct
 ### setup_script
 
 ### Test the plugin
+Test the plugin using the suggested tests in the [[plugin's instructions|https://github.com/BYUHPC/spank_iso_netns/wiki#testing]].
