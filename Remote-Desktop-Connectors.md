@@ -49,7 +49,7 @@ This solution provides a browser-based RDP (Remote Desktop Protocol) connection 
 - **User Setup:** No additional user-side software installation is required.  
 - **Server Setup:** Requires building some server-side code and installing the Open OnDemand 7lbd application.  
 - **Integration:** Uses the standard Open OnDemand reverse proxy with no additional configuration changes, similar to other web-based Open OnDemand apps (e.g., JupyterLab, VSCode).  
-- **Ideal Use Case:** General desktop access to Windows VMs with a zero-installation solution, without the overhead of a full Apache Guacamole deployment.
+- **Ideal Use Case:** General desktop access to Windows VMs with no client installation or additional server components.
 - **Performance and Features:** Performance is nearly equivalent to that of a dedicated RDP client; however, some features such as audio may not be configured.
 
 ### 2. VNC Through noVNC (Web-Based Console Access)
