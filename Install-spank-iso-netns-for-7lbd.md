@@ -16,4 +16,4 @@ plugstack.conf is the config file used by Slurm to know how to handle Spank plug
 ```
 optional /path/to/your/slurm/spank_iso_netns.so setup_script=/path/to/your/spank_iso_netns/setup_script
 ```
-In that plugstack.conf file, optional means that jobs are not required to use the plugin.  If a Slurm job sees parameters for this plugin, then Slurm will use the plugin.  Otherwise, the plugin will not be used.  Next, we specify the permanent path to the newly compiled .so plugin.  And finally, the path to the setup script called by the plugin that you may need to customize.
+In that plugstack.conf file, "optional" means that jobs are not required to use the plugin.  If a Slurm job sees parameters for this plugin, then Slurm will use the plugin.  Otherwise, the plugin will not be used.  Next, we specify the permanent path to the newly compiled .so plugin.  And finally, the path to the setup script called by the plugin that you may need to customize.
