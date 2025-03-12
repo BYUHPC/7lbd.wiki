@@ -22,4 +22,5 @@ These prerequisites relate to the initial portion of the installation process.  
 
 ## Windows Customizations
 
-## TLS Proxy
+## spank_oodproxy (optional)
+WIP
