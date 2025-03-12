@@ -7,16 +7,6 @@ There are 3 files associated with the spank_iso_netns plugin:
 
 ### Compile and install the plugin
 Download and compile the spank_iso_netns.c plugin as per the [[plugin's instructions|https://github.com/BYUHPC/spank_iso_netns/wiki#installation]].
-```
-$ gcc -I/usr/local/src/slurm -fPIC -shared -o spank_iso_netns.so spank_iso_netns.c
-```
-Copy the newly compiled .so library to a permanent location on your compute node.
-
-plugstack.conf is the config file used by Slurm to know how to handle Spank plugins on each compute node.  Create (or modify) the plugstack.conf configuration file in your client's Slurm config folder.  Often /etc/slurm or similar.  This will depend on your system.  In the plugstack.conf, include the line:
-```
-optional /path/to/your/slurm/spank_iso_netns.so setup_script=/path/to/your/spank_iso_netns/setup_script
-```
-In that plugstack.conf file, "optional" means that jobs are not required to use the plugin.  If a Slurm job sees parameters for this plugin, then Slurm will use the plugin.  Otherwise, the plugin will not be used.  Next, we specify the permanent path to the newly compiled .so plugin.  And finally, the path to the setup script called by the plugin that you may need to customize.
 
 ### setup_script
 
