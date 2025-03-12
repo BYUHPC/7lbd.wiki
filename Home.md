@@ -9,7 +9,7 @@
 - The Windows VM, desktop visualization processes, and the integrated Samba server all run in a network namespace, limiting job network traffic to job processes only.
 - User files on the host node are available through an integrated Samba server.
 - Access to the network namespace is provided only for an incoming Guacamole connection or from an RDP client accessed through the custom [[spank_oodproxy|https://github.com/BYUHPC/spank_oodproxy]].
-- **Major gotcha**.  At the core of 7lbd is the concept of running Microsoft Windows in a highly isolated environment using the [[spank_iso_netns]] plugin.  Due to the [[architecture of 7lbd|Architecture]], Windows VMs have no access to the Internet, or any network resources.  There are [[some exceptions|Architecture#accessing-software-license-servers]].
+- **Major gotcha**.  At the core of 7lbd is the concept of running Microsoft Windows in a highly isolated environment using the [[spank_iso_netns|https://github.com/BYUHPC/spank_iso_netns]] plugin.  Due to the [[architecture of 7lbd|Architecture]], Windows VMs have no access to the Internet, or any network resources.  There are [[some exceptions|Architecture#accessing-software-license-servers]].
 
 ## Connector Demos
 Short demonstrations of the user experience for each client connector
