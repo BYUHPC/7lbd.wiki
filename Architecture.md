@@ -3,7 +3,7 @@ The main goal in creating 7lbd was to provide HPC users with access to Windows w
 At the core of 7lbd is the concept of running Microsoft Windows in a highly isolated environment. Yes, we provide users with access to computing on Microsoft Windows—but that's all! These 7lbd Windows VMs run in an isolated network namespace with no connectivity to the outside world. By design, they are completely isolated. In the articles below, we explain how users can remotely access these Windows VMs, access all files belonging to the logged-in user, and check out software licenses even without a network interface on a routable network. Users will not have access to the Internet, printers, or any other network or Internet resource—they will have access only to locally installed software and their files.
 
 ## Remote Desktop Connectors
-[[Remote desktop connectors]] are custom daemons written for 7lbd that run as part of the Open OnDemand job. They allow incoming connections to the Windows VM running within the job's isolated network namespace.
+[[Remote desktop connectors]] are custom daemons written for 7lbd that run as part of the Open OnDemand job. They allow incoming connections to the Windows VM running within the job's isolated network namespace.  It is not required to provide all of these connectors.
 ## User accounts and authentication
 7lbd uses a shared Windows account with a randomly assigned temporary password, similar to most other Open OnDemand applications. See how this is accomplished in the article, [[Windows user accounts and authentication|Windows-user-accounts-and-authentication]].
 
