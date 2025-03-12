@@ -19,3 +19,5 @@ The solution to accessing network license servers from a VM running in a 7lbd ne
 
 ## Windows licensing
 Microsoft licensing is a highly complex topic. It can sometimes take weeks or even months to get Microsoft licensing questions answered by your institution, a reseller, or Microsoft. We highly recommend starting licensing conversations very early in the planning and installation process. For 7lbd, you will be licensing Windows 11 VMs that will be used by a single remote user and run on a non-licensed Linux host. This can be accomplished without requiring any Microsoft Server licenses or licensing any server cores. These Windows 11 licenses might not be covered under your campus agreement and may need to be purchased separately to supplement your existing licensing. Typically, options are available on a per-VM or per-named-user, per-year basis.
+
+![7lbd Connectors(1)](https://github.com/user-attachments/assets/73186751-c4c1-4752-8449-780b8d1a2cf9)
