@@ -21,7 +21,7 @@ The Open OnDemand server functions as both the authentication gateway and revers
 ### Compute Node Environment
 When a job is scheduled on a compute node, several integrated components work together:
 
-- **Network Namespace**: An isolated network environment created by the ISO NETNS Spank Plugin for Slurm. This containment prevents the Windows VM from accessing external networks while allowing controlled internal communications.
+- **Network Namespace**: An isolated network environment created by the [[ISO NETNS Spank Plugin for Slurm|https://github.com/BYUHPC/spank_iso_netns]]. This containment prevents the Windows VM from accessing external networks while allowing controlled internal communications.
 
 - **Windows VM**: A QEMU-based Windows virtual machine that uses an overlay file in `/tmp` for temporary session changes. This approach preserves the base VM image while allowing user customization during their session.
 
