@@ -16,4 +16,4 @@ Create (or modify) the plugstack.conf configuration file in your client's Slurm 
 ```
 optional /path/to/your/slurm/spank_iso_netns.so setup_script=/path/to/your/spank_iso_netns/setup_script
 ```
-Optional means that users are not required to use the plugin.  If Slurm sees parameters for this plugin, then it will use it.  Otherwise, the plugin will not be used.  Next, we specify the permanent path to the newly compiled .so plugin.  And finally, the path to the setup script that you will customize for your network.
+Optional means that users are not required to use the plugin.  If Slurm sees parameters for this plugin, then it will use it.  Otherwise, the plugin will not be used.  Next, we specify the permanent path to the newly compiled .so plugin.  And finally, the path to the setup script that you may need to customize.
