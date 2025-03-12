@@ -12,7 +12,7 @@
 - **Major gotcha**.  At the core of 7lbd is the concept of running Microsoft Windows in a highly isolated environment.  Due to the [[architecture of 7lbd|Architecture]], Windows VMs have no access to the Internet, or any network resources.  There are [[some exceptions|Architecture#accessing-software-license-servers]].
 
 ## Connector Demos
-Short demonstration of the user experience for each client connector
+Short demonstrations of the user experience for each client connector
 | Guacamole | VM Console | oodproxy RDP |
 |---------|------------|--------------|
 | [![guac_thumbnail](https://github.com/user-attachments/assets/8db90380-c61f-4678-9d78-9d26182a258a)](Guacamole%20demo) | [![vm_console_thumnail](https://github.com/user-attachments/assets/3da2d86d-5673-4733-81d2-1cf783aa8cd3)](oodproxy%20RDP%20demo)| [![oodproxy_rdp_thumnail](https://github.com/user-attachments/assets/4655cec5-00c5-4c99-99d3-07ef08336a86)](VM%20Console%20demo) |  
