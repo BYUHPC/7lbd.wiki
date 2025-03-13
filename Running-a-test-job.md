@@ -37,6 +37,7 @@ win_password=$(tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 16)
 # Uncomment the line below if you do not want a random password for maintenance or testing
 #win_password="puttestpasswordback"
 ```
+The win_password variable in before.sh.erb is used to both set the password when the VM boots, and is also used by the Guacamole client to create an authentication token.  We are not yet changing the password yet, but we do want to test the Guacamole client and connector, so it needs the password.
 
 ### Run a test job
 It's time to try and run a test job.  Watch the logs as described below...
