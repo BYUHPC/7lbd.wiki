@@ -113,4 +113,15 @@ Generating connection YAML file...
 If there is a problem with any of the code launching your job, it should be logged in the output.log.  
 
 
+## Check the VM
+Test to make sure that SMB is working. The shares created in the previous steps should be there.
 
+Once SMB has been tested and found working, download dmidecode for Windows on another machine:  [[https://gnuwin32.sourceforge.net/packages/dmidecode.htm]].  Then access dmidecode.exe from a samba share.
+
+Run dmidecode and see if the SMBIOS information is making it into your VM.   The output should contain something like this:
+
+```
+OEM Strings
+     String 1: user=joestudent
+     String 2:  password="putthepasswordback"
+```
