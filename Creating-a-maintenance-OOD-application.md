@@ -36,7 +36,7 @@ echo "Starting VM..."
 
 Note there are a few differences here from the production code for regular users.  The line where the overlay image is now commented out because it is no longer necessary.  The line where we normally would mount the overlay file has now been replaced with a read-write qcow2 file in my home directory, and I also mounted a CDROM so I could install software.  The VM will still be running in a network namespace and will still have access to samba shares for copying files, scripts, etc.
 
-**Be sure to use symbolic links for your read-only images as described in the [[Windows-Image-Management]] article.**
+Be sure to **use symbolic links for your read-only images** as described in the [[Windows-Image-Management]] article.
 
 ## What if I need network access or Internet for maintenance tasks?
 There are a couple of ways that maintenance tasks can be performed on a VM with internet.  The first option is to use the [[spank_iso_netns outbound proxy|https://github.com/BYUHPC/spank_iso_netns/wiki#proxies-for-outbound-connections]] if that option is adequate. For instance you could add proxy connections to the 20 or so Windows Update servers, or to a KMS server to check-in with a Windows activation license server. It may also be necessary to add the Microsoft update servers to the Windows VM's [[hosts file|Configure-network-drives-on-the-VM]] since there is no DNS available to the VM. Do realize that the proxy connector can only give the VM access to network connections available to the host since the proxy connector will be running on the host.  
