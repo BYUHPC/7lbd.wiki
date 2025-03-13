@@ -16,4 +16,6 @@ This is where we try out our finished VM and undo any temporary settings made al
 
 ### Proxy access from RDP clients (optional)
 If your users want to access 7lbd Windows desktops directly from a native RDP client (such as Remmina, FreeRDP, or MSTSC), this option is possible using BYU's [[spank_oodproxy|https://github.com/BYUHPC/spank_oodproxy]] solution for Open OnDemand. This solution requires a custom proxy server, the spank_oodproxy plugin, and the 7lbd oodproxy mTLS connector. Additionally, users will need a browser plugin on their client computers to manage the proxy tunnels and launch their RDP software through the tunnel.
+
+Get started now with the [[installation guide|Installation-Guide]].
 ```
