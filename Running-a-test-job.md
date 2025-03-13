@@ -123,5 +123,10 @@ Run dmidecode and see if the SMBIOS information is making it into your VM.   The
 ```
 OEM Strings
      String 1: user=joestudent
-     String 2:  password="putthepasswordback"
+     String 2:  password="puttestpasswordback"
 ```
+If the OEM Strings are not there, make sure that 
+```
+-smbios file=${script_path}/smbios_data.bin \
+```
+is in the script.sh.erb.  IF the smbios file is in the script.sh.erb and the OEM Strings are not showing up, check the output.log for errors from smbios.sh
