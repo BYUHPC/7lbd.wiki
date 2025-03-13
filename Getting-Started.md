@@ -9,7 +9,7 @@ The first section of the installation guide walks you through creating and runni
 The next section of the installation guide gets Slurm jobs running inside a network namespace, using the [[spank_iso_netns|https://github.com/BYUHPC/spank_iso_netns]] plugin. You will also install the 7lbd app in Open OnDemand and begin running VM test jobs. 
 
 ### Finishing the Windows VM
-After running a bare-bones VM as a job on your cluster, the next step is to make the VM useful to your users to get work done. This involves configuring and testing user file access, adding Windows startup scripts for password management,  and installing any necessary end-user software.
+After running a bare-bones VM as a job on your cluster, the next step is to finish the VM. This involves configuring and testing user file access, adding Windows startup scripts for password management,  and installing any necessary end-user software.
 
 ### Getting ready for production
 This is where we try out our finished VM and undo any temporary settings made along the way.
