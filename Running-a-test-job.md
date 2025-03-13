@@ -22,7 +22,7 @@ smb_up=true
 guacd_up=false
 vm_ready=true
 ```
-Setting those variables to true will disable the SMB and VM_Ready checks.  Alternatively, you can completely disable the after.sh.erb script by renaming it to something else temporarily.  By disabling the after.sh.erb script completely, you can force access to the job card connection buttons even if the check scripts do not believe that the job is healthy. This would not be ideal for a production environment but it can be useful when troubleshooting issues.   
+Setting those variables to true will disable the SMB and VM_Ready checks, but will leave the logging on for status checks on the other services that we are running. Alternatively, you can completely disable the after.sh.erb script by renaming it to something else temporarily.  By disabling the after.sh.erb script completely, you can force access to the job card connection buttons even if the check scripts do not believe that the job is healthy. This would not be ideal for a production environment but it can be useful when troubleshooting issues.   
 
 ### Run a test job
 It's time to try and run a test job.  Watch the logs as described below...
