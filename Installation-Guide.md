@@ -54,7 +54,7 @@ After completing the Windows customizations above, it is time to test the new VM
 
 Before we test the new customized VM we need to:
 
-## spank_oodproxy
+## oodproxy (optional)
 WIP
 ### Install the spank_oodproxy
 ### Enable spank_oodproxy support in 7lbd
