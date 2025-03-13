@@ -49,6 +49,9 @@ There are several options for activating Windows licensing.  There are Enterpris
 ### Software installation
 Install all necessary software.  Make sure to log in as user1 and launch all of the software and have sane defaults as part of the user1's profile on image.  This will speed up logins and software load times for everyone if this has already been done on the user1 profile.
 
+## Getting everything ready for production.
+
+
 ## spank_oodproxy
 WIP
 ### Install the spank_oodproxy
