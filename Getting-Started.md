@@ -15,7 +15,7 @@ After running a bare-bones VM as a job on your cluster, the next step is to fini
 This is where we undo any temporary settings made along the way and try out our finished VM.
 
 ### Proxy access from RDP clients (optional)
-If your users want to access 7lbd Windows desktops directly from a native RDP client (such as Remmina, FreeRDP, or MSTSC), this option is possible using BYU's [[spank_oodproxy|https://github.com/BYUHPC/spank_oodproxy]] solution for Open OnDemand. This solution requires a custom proxy server, the spank_oodproxy plugin, and the 7lbd oodproxy mTLS connector. Additionally, users will need a browser plugin on their client computers to manage the proxy tunnels and launch their RDP software through the tunnel.
+If your users want to access 7lbd Windows desktops directly from a native RDP client (such as Remmina, FreeRDP, or MSTSC), this is possible using BYU's [[spank_oodproxy|https://github.com/BYUHPC/spank_oodproxy]] solution for Open OnDemand. This solution requires a custom proxy server, the spank_oodproxy plugin, and the 7lbd oodproxy mTLS connector. Additionally, users will need a browser script on their client computers to manage the proxy tunnels and launch their RDP software through the tunnel.
 
 ---
 Get started now with the [[installation guide|Installation-Guide]].
