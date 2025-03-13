@@ -77,3 +77,6 @@ Generating connection YAML file...
 ```
 
 If there is a problem with any of the code launching your job, it should be logged in the output.log.  
+
+### After.sh.erb
+The after.sh.erb script has a number of checks running to make sure that the job is healthy before exposing the connection buttons to the user.  
