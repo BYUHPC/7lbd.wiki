@@ -1,3 +1,9 @@
+[[Installation Guide|Installation-Guide]]
+
+[[Previous installation step: Installing the 7lbd OOD app|7lbd-OOD-Install]]
+
+[[Next installation step: Installing the 7lbd OOD app|7lbd-OOD-Install]]
+
 The 7lbd_ood folder contains the Open OnDemand code that will need to be copied to your web server.  The code will need to be altered for your HPC center.  The config.sh that was used for testing earlier with the test-suite is just for the test-suite.  All of that information will need to be altered in the OnDemand code like other Open OnDemand applications.
 
 ### submit.yml.erb
