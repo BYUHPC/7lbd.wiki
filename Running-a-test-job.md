@@ -13,14 +13,14 @@ The after.sh.erb script has a number of checks running to make sure that the job
 - guacd to be up on port 4822 
 - The Windows VM to be fully booted and to have run the password changing script and send a signal on port 54321
 
-At this point, we have not configured SMB or installed the VM password changing script on the VM, so let's disable those checks.  In after.sh.erb, find the following block of code and make the following changes:
+At this point, we have not configured SMB or installed the VM password changing script on the VM, so let's disable those checks.  In after.sh.erb, find the following block of code and set smb_up to **true** as well as vm_ready to **true**.  This will disable those two checks for now.  We will turn these checks back on later.
 
 ```
 # after.sh.erb
 rdp_up=false
-smb_up=**true**
+smb_up=true
 guacd_up=false
-vm_ready=**true**
+vm_ready=true
 ```
 Setting those variables to true will disable the SMB and VM_Ready checks.  Alternatively, you can completely disable the after.sh.erb script by renaming it to something else temporarily.  By disabling the after.sh.erb script completely, you can force access to the job card connection buttons even if the check scripts do not believe that the job is healthy. This would not be ideal for a production environment but it can be useful when troubleshooting issues.   
 
