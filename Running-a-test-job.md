@@ -24,6 +24,20 @@ vm_ready=true
 ```
 Setting those variables to true will disable the SMB and VM_Ready checks, but will leave the logging on for status checks on the other services that we are running. Alternatively, you can completely disable the after.sh.erb script by renaming it to something else temporarily.  By disabling the after.sh.erb script completely, you can force access to the job card connection buttons even if the check scripts do not believe that the job is healthy. This would not be ideal for a production environment but it can be useful when troubleshooting issues.   
 
+### before.sh.erb
+We do not yet have the code installed on the Windows VM to change the password at boot to a temporary password.  We are going to hard-code the password for the VM into the before.sh.erb script temporarily for testing.
+
+In your before.sh.erb script (in your own sandbox) uncomment the line "win_password="puttestpasswordback" and put your password on that line.
+
+```
+# before.sh.erb
+
+# Generate a random strong password for Windows
+win_password=$(tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 16)
+# Uncomment the line below if you do not want a random password for maintenance or testing
+#win_password="puttestpasswordback"
+```
+
 ### Run a test job
 It's time to try and run a test job.  Watch the logs as described below...
 
