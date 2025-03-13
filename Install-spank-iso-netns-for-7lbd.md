@@ -18,7 +18,7 @@ HTTPPROXY_PATH=/apps/slurm-spank/spank_iso_netns/http_proxy_fd.js
 NODE_PATH=node
 SOCAT_PATH=/apps/slurm-spank/spank_iso_netns/socat/latest/bin/socat
 ```
-For 7lbd, you do NOT want a veth pair set up.  Make sure that create_veth is set to false.
+For 7lbd, you do **NOT** want a veth pair set up.  Make sure that create_veth is set to false.
 ```
 create_veth=false
 ```
