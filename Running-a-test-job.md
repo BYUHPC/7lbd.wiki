@@ -5,11 +5,30 @@ export guacd_rdp_enabled=1
 export ws_console_enabled=1
 export tls_proxy_enabled=0
 ```
-At this point if all of the previous steps have been done successfully, then it should be time to try a test job in Open OnDemand.  
 
+### After.sh.erb
+The after.sh.erb script has a number of checks running to make sure that the job is healthy before exposing the connection buttons to the user.  The after.sh.erb script is making the assumption that the only connector that we really care about is the Guacamole connector.  The after.sh.erb script is looking for:
+- RDP port 3389 to be up on the VM
+- SMB to be up on port 445
+- guacd to be up on port 4822 
+- The Windows VM to be fully booted and to have run the password changing script and send a signal on port 54321
+
+At this point, we have not configured SMB or installed the VM password changing script on the VM, so let's disable those checks.  In after.sh.erb, find the following block of code and make the following changes:
+
+```
+# after.sh.erb
+rdp_up=false
+smb_up=**true**
+guacd_up=false
+vm_ready=**true**
+```
+Setting those variables to true will disable the SMB and VM_Ready checks.  Alternatively, you can completely disable the after.sh.erb script by renaming it to something else temporarily.  By disabling the after.sh.erb script completely, you can force access to the job card connection buttons even if the check scripts do not believe that the job is healthy. This would not be ideal for a production environment but it can be useful when troubleshooting issues.   
+
+### Run a test job
+It's time to try and run a test job.  Watch the logs as described below...
 
 ### Job Logs
-All of the scripts in the Open OnDemand application output both stdout and stderr to output.log in the job.  Each of these scripts should output the name of the script before any output to the log as seen below.  The following log is of a successful start launching a job with all three connectors:
+All of the scripts in the Open OnDemand application output both stdout and stderr to output.log in the job.  Each of these scripts should output the name of the script before any output to the log as seen below.  The following log is of a successful start launching a job with all three connectors and a samba server running.  Your job will not have all 3 connectors or a samba server.
 
 ```
 # output.log
@@ -78,5 +97,5 @@ Generating connection YAML file...
 
 If there is a problem with any of the code launching your job, it should be logged in the output.log.  
 
-### After.sh.erb
-The after.sh.erb script has a number of checks running to make sure that the job is healthy before exposing the connection buttons to the user.  
+
+
