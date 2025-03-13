@@ -3,7 +3,7 @@ Getting 7lbd installed and configured might require a relatively lengthy [[insta
 ## Major Installation Steps
 
 ### Getting a VM Working on Your Cluster
-The first section of the installation guide walks you through creating and running a VM on your cluster. We will connect to the console of your VM using noVNC to ensure that the VM boots properly. After verifying VNC, we will build and configure the custom Guacamole Lite client, and then use it to connect to the VM.  All of these installation and testing steps are executed interactively and do not involve running any jobs on the cluster. 
+The first section of the installation guide walks you through creating and running a VM on your cluster. There is a step-by-step guide on how to build the VM.  Next, we will get that VM running on your cluster and connect to the console of your VM using noVNC through your OnDemand server's reverse proxy. After verifying VNC, we will build and configure the custom Guacamole Lite client, and then use it to connect to the VM.  All of these installation and testing steps are executed interactively and do not involve running any jobs on the cluster. 
 
 ### Running VMs in Open OnDemand Jobs and Adding Security
 The next section of the installation guide gets Slurm jobs running inside a network namespace, using the [[spank_iso_netns|https://github.com/BYUHPC/spank_iso_netns]] plugin. You will also install the 7lbd app in Open OnDemand and begin running VM test jobs. 
