@@ -47,7 +47,7 @@ Previously, the password for user1 was set to [[something temporary|create a win
 There are several options for activating Windows licensing.  There are Enterprise licenses for air-gapped Windows systems.  Another option is to boot the VM at least once every 6-months read-write with network access (or via [[proxy server|https://github.com/BYUHPC/spank_iso_netns/wiki#proxies-for-outbound-connections]]) to your institutions KMS server.  Regardless of what you do, this needs to be addressed before your VMs stop working.  
 
 ### Software installation
-Install all necessary software.  Make sure to log in as user1 and launch all of the software and have sane defaults as part of the image.  This will speed up logins and software load times if this has already been done.
+Install all necessary software.  Make sure to log in as user1 and launch all of the software and have sane defaults as part of the user1's profile on image.  This will speed up logins and software load times for everyone if this has already been done on the user1 profile.
 
 ## spank_oodproxy
 WIP
