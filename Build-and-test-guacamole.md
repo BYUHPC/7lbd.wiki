@@ -21,7 +21,7 @@ Internet is only required to download containers, NodeJS modules and other steps
 ```bash
 guacd-test-suite.sh --start-all
 ```
-- Test the Guacamole tool chain by copying the link from the output of the guacd-test-suite.sh into a browser:
+- Test the Guacamole tool chain by copying the link from the output of the guacd-test-suite.sh into a browser.  It should look something like this:
 ```
 URL for HTML5 Guacamole session: https://ondemand.example.edu/node/server1.example.edu/8080/?authtoken=YMgxouwxfsp001QEkY1PnyyNmYAOP3uO
 ```
