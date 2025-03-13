@@ -15,10 +15,9 @@ echo "Starting VM..."
 /usr/libexec/qemu-kvm \
     -name guest=${USER}_${job_uuid}_win11,debug-threads=on \
     -machine pc-q35-rhel9.4.0 \
-    -smbios file=${script_path}/smbios_data.bin \
     -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/ovmf/OVMF_CODE.fd \
     -device ich9-ahci,id=sata_controller \
-    -drive file=/home/ja56/win11/win11test.qcow2,format=qcow2,if=none,id=drive0 \
+    -drive file=/home/joeadmin/win11/win11test.qcow2,format=qcow2,if=none,id=drive0 \
     -device ide-hd,drive=drive0,bus=sata_controller.0 \
     -m 8G \
     -cpu max \
@@ -26,7 +25,7 @@ echo "Starting VM..."
     -device virtio-net-pci,netdev=net0 \
     -netdev user,id=net0 \
     -boot c \
-    -drive file=/home/ja56/win11/virtio-win-0.1.262.iso,media=cdrom,id=cdrom,if=none \
+    -drive file=/home/joeadmin/win11/virtio-win-0.1.262.iso,media=cdrom,id=cdrom,if=none \
     -device ide-cd,bus=sata_controller.1,drive=cdrom \
     -vga virtio \
     -vnc unix:/tmp/${job_uuid}_vnc.sock,lossy=on,non-adaptive=on \
@@ -34,7 +33,7 @@ echo "Starting VM..."
     -usb -device usb-tablet
 ```
 
-Note there are a few differences here from the production code for regular users.  The line where the overlay image is now commented out because it is no longer necessary.  The line where we normally would mount the overlay file has now been replaced with a read-write qcow2 file in my home directory, and I also mounted a CDROM so I could install software.  The VM will still be running in a network namespace and will still have access to samba shares for copying files, scripts, etc.
+Note there are a few differences here from the production code for regular users.  The line where the overlay image is now commented out because it is no longer necessary.  The line where we normally would mount the overlay file has now been replaced with a read-write qcow2 file in a home directory, and I also mounted a CDROM so I could install software.  The VM will still be running in a network namespace and will still have access to samba shares for copying files, scripts, etc.  We have also removed the smbios line.  The Powershell script, win_userconfig.ps1 looks for the the username and password fields in the bios when the machine boots.  If it find the username and password fields, it changes the password to the temporary password.  If it does not find the username and password fields, it does not change the password.  We do not want to change the password of the VM on the new read-write copy of the VM to a temporary password, so remove the SMBIOS line from the qemu command.
 
 Be sure to **use symbolic links for your read-only images** as described in the [[Windows-Image-Management]] article.
 
