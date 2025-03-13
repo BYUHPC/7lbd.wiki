@@ -32,8 +32,8 @@ Install, configure, and test the [[spank_iso_netns|https://github.com/BYUHPC/spa
 ### Install 7lbd to Open OnDemand
 [[Installing the 7lbd Open OnDemand application| 7lbd OOD Install]] is similar to most other OOD applications; copy the files to the web server and customize the scripts to your HPC center.  The above instructions discuss each of the the 7lbd OOD application files like before.sh.erb that will definitely need customization.
 
-### Run test jobs in Open OnDemand
-[[Run test jobs|Run test jobs]]
+### Run a test job in Open OnDemand
+[[Running a test job|Running a test job]]
 
 
 ## Windows customizations
