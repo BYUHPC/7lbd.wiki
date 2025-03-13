@@ -114,7 +114,7 @@ If there is a problem with any of the code launching your job, it should be logg
 
 
 ## Check the VM
-Test to make sure that SMB is working. The shares created in the previous steps should be there.
+Test to make sure that SMB is working. The shares created in the [[previous steps|7lbd-OOD-Install#samba_startsh]] should be there.
 
 Once SMB has been tested and found working, download dmidecode for Windows on another machine:  [[https://gnuwin32.sourceforge.net/packages/dmidecode.htm]].  Then access dmidecode.exe from a samba share.
 
