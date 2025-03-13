@@ -9,9 +9,9 @@ These next steps will all be changes that will need to be made permanent to the 
 ### Set a "permanent" password for user1
 Previously, the password for user1 was set to [[something temporary|create a windows VM Image]] so the password could be left in test scripts.  Now that the initial testing is complete, set the password for user1 to something more permanent.  This password will still be needed to do maintenance on the user1 account.
 ### Network drives
-[[Configure network drives on the VM|Configure network drives on the VM]] by creating persistent mapped drives and adding a hosts file to the VM since there is no DNS server.
+Configure network drives on the VM by creating persistent mapped drives and adding a hosts file to the VM since there is no DNS server.
 
-This line of code in the script.sh.erb when qemu is run is key to understanding mounting Samba shares:
+This line of code in the script.sh.erb when qemu is run is key to understanding the network situation for mounting Samba shares:
 
 ```
 -netdev user,id=net0,net=169.254.100.0/24,dhcpstart=169.254.100.15,host=169.254.100.2,hostfwd=tcp::3389-:3389 \
