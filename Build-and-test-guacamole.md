@@ -2,7 +2,7 @@
 
 [[Previous installation step: Boot Windows VM on cluster|Boot-Windows-VM-on-cluster]]
 
-[[Next installation step:  |]]
+[[Next installation step:|Install-spank-iso-netns-for-7lbd]]
 
 #  Build, configure and test guacamole
 
