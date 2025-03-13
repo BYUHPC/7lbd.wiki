@@ -11,7 +11,7 @@ Previously, the password for user1 was set to [[something temporary|create a win
 ### Network drives
 [[Configure network drives on the VM|Configure network drives on the VM]] by creating persistent mapped drives and adding a hosts file to the VM since there is no DNS server.
 ### Windows licensing
-There are several options for activating Windows licensing.  There are Enterprise licenses for air-gapped Windows systems.  Another option is to boot the VM at least once every 6-months read-write with network access (or via [[proxy server|https://github.com/BYUHPC/spank_iso_netns/wiki#proxies-for-outbound-connections]]) to your institutions KMS server.  Regardless of what you do, this needs to be addressed before your VMs stop working.  
+There are several options for activating Windows licensing.  There are Enterprise licenses for air-gapped Windows systems.  Another option is to boot the VM at least once every 6-months read-write with network access (or via [[proxy server|https://github.com/BYUHPC/spank_iso_netns/wiki#proxies-for-outbound-connections]]) to your institutions KMS server.  Regardless of what you do, this needs to be addressed before your VMs stop working. There are so many ways to do this, but we just remind you that this will be a problem that needs to be solved.
 
 ### Software installation
 Install all necessary software.  Make sure to log in as user1 and launch all of the software and have sane defaults as part of the user1's profile on image.  This will speed up logins and software load times for everyone if this has already been done on the user1 profile.
