@@ -1,3 +1,9 @@
+[[Installation Guide|Installation-Guide]]
+
+[[Previous installation step: Run test jobs|Running-a-test-job]]
+
+[[Next installation step: ]]
+
 Since we have not installed or configured the optional oodproxy mTLS connector, it should be disabled in before.sh.erb.
 ```
 # before.sh.erb
