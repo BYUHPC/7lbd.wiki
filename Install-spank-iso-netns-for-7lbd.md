@@ -1,6 +1,6 @@
 [[Installation Guide|Installation-Guide]]
 
-[[Previous installation step: Boot Windows VM on cluster|Boot-Windows-VM-on-cluster]]
+[[Previous installation step: Build and test the Guacamole client and connector|Build-and-test-guacamole]]
 
 [[Next installation step:  |]]
 
