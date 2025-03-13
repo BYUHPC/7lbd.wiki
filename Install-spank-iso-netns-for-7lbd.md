@@ -1,3 +1,9 @@
+[[Installation Guide|Installation-Guide]]
+
+[[Previous installation step: Boot Windows VM on cluster|Boot-Windows-VM-on-cluster]]
+
+[[Next installation step:  |]]
+
 A [[SPANK plugin|https://slurm.schedmd.com/spank.html]] for Slurm is a way for systems administrators to run site-specific code as a part of the execution of a Slurm job.  It can be used to modify the behavior of commands such as sbatch, salloc or srun.  7lbd uses the spank_iso_netns SPANK plugin to create a network namespace for the job being run.  The SPANK plugin is code that modifies the Slurm software on the compute nodes in your cluster, not the Slurm controllers.
 
 There are 3 files associated with the spank_iso_netns plugin:
