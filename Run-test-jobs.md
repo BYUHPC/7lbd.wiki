@@ -1,8 +1,16 @@
-At this point if all of the previous steps have been done successfully, then it should be time to try a test job in Open OnDemand.
+At this point if all of the previous steps have been done successfully, then it should be time to try a test job in Open OnDemand.  Since we have not at this point installed or configured the optional oodproxy mTLS connector, it should be disabled in before.sh.erb.
+```
+# before.sh.erb
+export guacd_rdp_enabled=1
+export ws_console_enabled=1
+export tls_proxy_enabled=1
+```
 
-All of the scripts in the Open OnDemand application output both stdout and stderr to output.log in the job.  Each of these scripts should output the name of the script before any output to the log.  Here is a log of a successful start to a job launching all three connectors:
+### Job Logs
+All of the scripts in the Open OnDemand application output both stdout and stderr to output.log in the job.  Each of these scripts should output the name of the script before any output to the log as seen below.  The following log is of a successful start launching a job with all three connectors:
 
 ```
+# output.log
 BEFORE.SH Before script running...
 BEFORE.SH Host: computenode1
 BEFORE.SH:  Slurm Job ID: 2514118
@@ -65,3 +73,5 @@ AFTER.SH: Waiting for VM ready signal on port 54321...
 AFTER.SH: All required services are up and VM signaled ready!
 Generating connection YAML file...
 ```
+
+If there is a problem with any of the code launching your job, it should be logged in the output.log.  
