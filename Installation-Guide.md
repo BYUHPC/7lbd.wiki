@@ -50,7 +50,9 @@ There are several options for activating Windows licensing.  There are Enterpris
 Install all necessary software.  Make sure to log in as user1 and launch all of the software and have sane defaults as part of the user1's profile on image.  This will speed up logins and software load times for everyone if this has already been done on the user1 profile.
 
 ## Getting everything ready for production.
-After completing the Windows customizations above, it is time to test
+After completing the Windows customizations above, it is time to test the new VM.  
+
+Before we test the new customized VM we need to:
 
 ## spank_oodproxy
 WIP
