@@ -40,9 +40,7 @@ Install, configure, and test the [[spank_iso_netns|https://github.com/BYUHPC/spa
 We will now [[finish the Windows VM|Finish-Windows-VM]] by setting a permanent Windows password for the user1 user, mounting persistent Samba drives and installing and licensing any software.
 
 ## Getting ready for production.
-After completing the Windows customizations above, it is time to test the new VM.  
-
-Before we test the new customized VM we need to:
+After completing the Windows VM above, it is time to [[revert some temporary settings and test the VM|Getting-ready-for-production]].
 
 ## oodproxy (optional)
 WIP
