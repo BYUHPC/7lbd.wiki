@@ -3,7 +3,7 @@ At this point if all of the previous steps have been done successfully, then it 
 # before.sh.erb
 export guacd_rdp_enabled=1
 export ws_console_enabled=1
-export tls_proxy_enabled=1
+export tls_proxy_enabled=0
 ```
 
 ### Job Logs
