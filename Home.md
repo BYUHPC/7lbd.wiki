@@ -7,8 +7,7 @@
 - Run Windows 11 VMs on cluster nodes and make interactive sessions available through Open OnDemand.
 - Utilizes [[3 different methods to deliver a desktop|Remote-Desktop-Connectors]]: web-based RDP for speed and convenience, web-based VNC console access intended for systems administrators, and direct RDP access through standard RDP clients via a custom built [[spank_oodproxy|https://github.com/BYUHPC/spank_oodproxy]] for maximum performance and utility.
 - The Windows VM, desktop visualization processes, and the integrated Samba server all run in a network namespace, limiting job network traffic to job processes only.
-
-**Major gotcha**.  At the core of 7lbd is the concept of running Microsoft Windows in a highly isolated environment using the [[spank_iso_netns|https://github.com/BYUHPC/spank_iso_netns]] plugin.  Due to the [[architecture of 7lbd|Architecture]], Windows VMs have no access to the Internet, or any network resources.  There are [[some exceptions|Architecture#accessing-software-license-servers]].
+- **Major gotcha**.  At the core of 7lbd is the concept of running Microsoft Windows in a highly isolated environment using the [[spank_iso_netns|https://github.com/BYUHPC/spank_iso_netns]] plugin.  Due to the [[architecture of 7lbd|Architecture]], Windows VMs have no access to the Internet, or any network resources.  There are [[some exceptions|Architecture#accessing-software-license-servers]].
 - User files on the host node are available through an [[integrated Samba server|User-File-Access]].
 - Uses a read-only VM with a temporary overlay file so any changes to a VM are not persistent.
 - [[Authentication|Windows-user-accounts-and-authentication]] to the application is handled like most other Open OnDemand applications, through randomly assigned temporary passwords.
