@@ -37,7 +37,7 @@ Install, configure, and test the [[spank_iso_netns|https://github.com/BYUHPC/spa
 
 
 ## Windows customizations
-These next steps will all be changes that will need to be made permanent to the Windows VM that you built previously.  Launch the VM read-write inside a network namespace to make these changes.  This may be done by creating a [[maintenance copy|Creating a maintenance OOD application]] of the 7lbd_ood code in your own sandbox and launching the VM read-write.
+These next steps will all be changes that will need to be made permanent to the Windows VM that you built previously.  Launch the VM read-write inside a network namespace to make these changes.  This may be done by creating a [[maintenance copy|Creating a maintenance OOD application]] of the 7lbd_ood code in your own sandbox and launching the VM read-write.  These customizations need to be done on a cluster node inside of a 7lbd job so the SMBD mounts will be available.
 
 ### Set a "permanent" password for user1
 Previously, the password for user1 was set to [[something temporary|create a windows VM Image]] so the password could be left in test scripts.  Now that the initial testing is complete, set the password for user1 to something more permanent.  This password will still be needed to do maintenance on the user1 account.
