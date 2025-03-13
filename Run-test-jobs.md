@@ -1,10 +1,12 @@
-At this point if all of the previous steps have been done successfully, then it should be time to try a test job in Open OnDemand.  Since we have not at this point installed or configured the optional oodproxy mTLS connector, it should be disabled in before.sh.erb.
+Since we have not installed or configured the optional oodproxy mTLS connector, it should be disabled in before.sh.erb.
 ```
 # before.sh.erb
 export guacd_rdp_enabled=1
 export ws_console_enabled=1
 export tls_proxy_enabled=0
 ```
+At this point if all of the previous steps have been done successfully, then it should be time to try a test job in Open OnDemand.  
+
 
 ### Job Logs
 All of the scripts in the Open OnDemand application output both stdout and stderr to output.log in the job.  Each of these scripts should output the name of the script before any output to the log as seen below.  The following log is of a successful start launching a job with all three connectors:
