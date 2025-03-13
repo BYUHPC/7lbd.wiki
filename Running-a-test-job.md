@@ -2,7 +2,7 @@
 
 [[Previous installation step: Install spank_iso_netns for 7lbd|Install-spank-iso-netns-for-7lbd]]
 
-[[Next installation step: Windows customizations]]
+[[Next installation step: Customizing Windows]]
 
 Since we have not installed or configured the optional oodproxy mTLS connector, it should be disabled in before.sh.erb.
 ```
