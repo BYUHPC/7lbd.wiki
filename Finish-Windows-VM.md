@@ -4,3 +4,14 @@
 
 [[Next installation step: Finish the Windows VM|Finish Windows VM]]
 
+These next steps will all be changes that will need to be made permanent to the Windows VM that you built previously.  Launch the VM read-write inside a network namespace to make these changes.  This may be done by creating a [[maintenance copy|Creating a maintenance OOD application]] of the 7lbd_ood code in your own sandbox and launching the VM read-write.  These customizations need to be done on a cluster node inside of a 7lbd job so the SMBD mounts will be available.  Make sure that you are working on a copy of your VM and make a habit to keep the last few copies of your VM in case you make a huge mistake.  Also make sure that the VM image file pointed to when creating the overlay file in script.sh.erb is a soft link as described in the [[Windows Image Management|Windows-Image-Management]] article.
+
+### Set a "permanent" password for user1
+Previously, the password for user1 was set to [[something temporary|create a windows VM Image]] so the password could be left in test scripts.  Now that the initial testing is complete, set the password for user1 to something more permanent.  This password will still be needed to do maintenance on the user1 account.
+### Network drives
+[[Configure network drives on the VM|Configure network drives on the VM]] by creating persistent mapped drives and adding a hosts file to the VM since there is no DNS server.
+### Windows licensing
+There are several options for activating Windows licensing.  There are Enterprise licenses for air-gapped Windows systems.  Another option is to boot the VM at least once every 6-months read-write with network access (or via [[proxy server|https://github.com/BYUHPC/spank_iso_netns/wiki#proxies-for-outbound-connections]]) to your institutions KMS server.  Regardless of what you do, this needs to be addressed before your VMs stop working.  
+
+### Software installation
+Install all necessary software.  Make sure to log in as user1 and launch all of the software and have sane defaults as part of the user1's profile on image.  This will speed up logins and software load times for everyone if this has already been done on the user1 profile.
