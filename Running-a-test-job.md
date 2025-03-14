@@ -19,16 +19,7 @@ The after.sh.erb script has a number of checks running to make sure that the job
 - guacd to be up on port 4822 
 - The Windows VM to be fully booted and to have run the password changing script and send a signal on port 54321
 
-At this point, we have not configured SMB or installed the VM password changing script on the VM, so let's disable those checks.  In after.sh.erb, find the following block of code and set smb_up to **true** as well as vm_ready to **true**.  This will disable those two checks for now.  We will turn these checks back on later.
-
-```
-# after.sh.erb
-rdp_up=false
-smb_up=true
-guacd_up=false
-vm_ready=true
-```
-Setting those variables to true will disable the SMB and VM_Ready checks, but will leave the logging on for status checks on the other services that we are running. Alternatively, you can completely disable the after.sh.erb script by renaming it to something else temporarily.  By disabling the after.sh.erb script completely, you can force access to the job card connection buttons even if the check scripts do not believe that the job is healthy. This would not be ideal for a production environment but it can be useful when troubleshooting issues.   
+At this point, lets completely disable the after.sh.erb script by renaming it to something else temporarily.  (Something like after.sh.erb.disabled.) By disabling the after.sh.erb script completely, two things happen.  First, the connection buttons on the job card come up immediately.  We can attempt to connect even if everything isn't running correctly.  Finally, the after.sh.erb script has a timeout function.  If the job doesn't respond to all of the checks in after.sh.erb in a certain amount of time, it kills the job.  By disabling the after.sh.erb, we now can look at the job processes and logs without a timer ticking. We will re-enable the after.sh.erb later.
 
 ### Run a test job
 It's time to try and run a test job.  Watch the logs as described below...
@@ -105,9 +96,9 @@ If there is a problem with any of the code launching your job, it should be logg
 
 
 ## Check the VM
-Attempt to connect using the Web connector.  If this works, then the password changing script and the OOD code to get the password to the browser is working.  You can see the temporary password in the rdp_credentials file in the job folder.
+Attempt to connect using the Web connector.  If this works, then the Windows powershell startup script and the OOD code to get the password to the browser is working.  You can see the temporary password in the rdp_credentials file in the job folder.  If the Guacamole web connector is not working, see the password troubleshooting information below.
 
-Test to make sure that SMB is working. The shares created in the [[previous steps|7lbd-OOD-Install#samba_startsh]] should be there.
+Next, test to make sure that SMB is working. The shares created in the [[previous steps|7lbd-OOD-Install#samba_startsh]] should be there.
 
 ## Troubleshooting password issues
 There are a few steps in delivering a new password to the VM.
