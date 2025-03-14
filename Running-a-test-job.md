@@ -33,7 +33,7 @@ Setting those variables to true will disable the SMB and VM_Ready checks, but wi
 ### before.sh.erb
 We do not yet have the code installed on the Windows VM to change the password at boot to a temporary password.  We are going to hard-code the password for the VM into the before.sh.erb script temporarily for testing.
 
-In your before.sh.erb script (in your own sandbox) uncomment the line "win_password="puttestpasswordback" and put your password on that line.  We will be undoing this change soon, and also changing the Windows password in an upcoming step.
+In your before.sh.erb script (in your own sandbox) uncomment the line "win_password="puttestpasswordback" and put your password on that line.  We will be commenting this line out again once we have the powershell startup scripts running in Windows, and also changing the Windows password to a more permanent password in an upcoming step.
 
 ```
 # before.sh.erb
