@@ -1,6 +1,9 @@
 WIP
 
 ### Testing the Powershell startup script
+Part of finishing the Windows VM
+Change the before.sh.erb back
+comment out the win_password line
 Make sure the smbios line is in the qemu command
 You want the startup script to run
 It will use whatever password is in the rdp_credentials file
@@ -13,8 +16,7 @@ Boot the VM in your production 7lbd app.
    Make sure it boots
    Samba server should be there
 
-Change the before.sh.erb back
-comment out the win_password line
+
 
 Boot the VM again
 
