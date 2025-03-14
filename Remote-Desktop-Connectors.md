@@ -69,12 +69,10 @@ VNC through noVNC provides direct access to the VM’s console, similar to sitti
 [[oodproxy mTLS Architecture|oodproxy mTLS Connector]]
 
 **Description:**  
-This method introduces a custom proxy server that allows Remmina, FreeRDP, or MSTSC to connect directly to the VM. It provides greater flexibility and enhanced security options beyond the standard Open OnDemand reverse proxy.
+The oodproxy mTLS connector allows Remmina, FreeRDP, or MSTSC to connect directly to the VM via RDP. 
 
 **Key Points:**
-- **User Setup:** Requires an RDP client such as FreeRDP, Remmina, or MSTSC on Microsoft Windows, and additionally requires the installation of stunnel and a browser tunnel to manage the connections.
-- **Server Setup:** Involves installing and configuring a custom proxy server on the Open OnDemand servers (outside standard Open OnDemand code).
-- **Integration:** Does not modify the Open OnDemand code and can enhance security for both this new RDP connection and other applications.
-- **Ideal Use Case:** Provides enhanced security and flexible RDP access.
+- **User Setup:** Requires an RDP client such as FreeRDP, Remmina, or MSTSC on Microsoft Windows, and additionally requires the installation of stunnel and a script launcher to manage the connections.
+- **Server Setup:** Involves installing and configuring a custom proxy server, [[BYU's oodproxy|https://github.com/BYUHPC/oodproxy]] on a server with a public IP address.
 - **Performance and Features:** Performance and features depend on the RDP client used for connection.
-- **More Information:** See [xxxx] for details on the custom proxy server and client software.
+
