@@ -1,5 +1,6 @@
 WIP
 
+### Testing the Powershell startup script
 Make sure the smbios line is in the qemu command
 You want the startup script to run
 It will use whatever password is in the rdp_credentials file
