@@ -105,16 +105,19 @@ If there is a problem with any of the code launching your job, it should be logg
 
 
 ## Check the VM
+Attempt to connect using the Web connector.  If this works, then the password changing script and the OOD code to get the password to the browser is working.  You can see the temporary password in the rdp_credentials file in the job folder.
+
 Test to make sure that SMB is working. The shares created in the [[previous steps|7lbd-OOD-Install#samba_startsh]] should be there.
 
-Once SMB has been tested and found working, download dmidecode for Windows on another machine:  [[https://gnuwin32.sourceforge.net/packages/dmidecode.htm]].  Then access dmidecode.exe from a samba share.
+## Troubleshooting password issues
+Once SMB has been tested and found working, download dmidecode for Windows on a machine with Internet:  [[https://gnuwin32.sourceforge.net/packages/dmidecode.htm]].  Then access dmidecode.exe from a samba share.
 
 Run dmidecode and see if the SMBIOS information is making it into your VM.   The output should contain something like this:
 
 ```
 OEM Strings
      String 1: user=joestudent
-     String 2:  password="puttestpasswordback"
+     String 2:  password="X8asd3afsdASd3VX"
 ```
 If the OEM Strings are not there, make sure that 
 ```
