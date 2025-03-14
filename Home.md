@@ -1,7 +1,7 @@
 
 <img align="right" src="https://github.com/user-attachments/assets/343c6666-e3a0-4ce4-94ab-fc391e4f1b1f" width="250">
 
-**7lbd** ("Seven Layer Bean Dip") allows users to launch and access a Microsoft Windows desktop via [Open OnDemand](https://openondemand.org/) without requiring any additional Windows infrastructure. It treats Microsoft Windows as "just another Open OnDemand application"—similar to JupyterLab, MATLAB, or VSCode—and provides users with access to their files in a secure, isolated environment.
+**7lbd** ("Seven Layer Bean Dip") allows users to launch and access a Microsoft Windows desktop via [Open OnDemand](https://openondemand.org/) without requiring any additional Windows infrastructure. It treats Microsoft Windows as "just another Open OnDemand application"—similar to JupyterLab, MATLAB, or VSCode—and provides users with access to their files in a secure, isolated environment. 
 
 ## Features
 - Run Windows 11 VMs on cluster nodes and make interactive sessions available through Open OnDemand.
