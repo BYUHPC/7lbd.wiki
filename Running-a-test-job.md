@@ -110,7 +110,15 @@ Attempt to connect using the Web connector.  If this works, then the password ch
 Test to make sure that SMB is working. The shares created in the [[previous steps|7lbd-OOD-Install#samba_startsh]] should be there.
 
 ## Troubleshooting password issues
-Once SMB has been tested and found working, download dmidecode for Windows on a machine with Internet:  [[https://gnuwin32.sourceforge.net/packages/dmidecode.htm]].  Then access dmidecode.exe from a samba share.
+There are a few steps in delivering a new password to the VM.
+- before.sh.erb creates a random password and saves it to rdp_credentials in the job folder
+- smbios.sh reads the rdp_credentials file and creates a smbios_data.bin file in the job folder
+- script.sh.erb runs qemu with the -smbios parameter, inserting the username and password into the VM's bios
+- the win_userconfig.ps1 startup script runs in Windows, reading the information from SMBIOS and running the password change command
+
+Check the rdp_credentials file and the smbios_data.bin in the job folder file first.  Look for output from the smbios.sh script in the log.
+
+If the problem seems to be in the Windows VM, then we will need to see if the problem is with SMBIOS or the startup powershell script.  To check to see if the data is in the smbios, download dmidecode for Windows on a machine with Internet:  [[https://gnuwin32.sourceforge.net/packages/dmidecode.htm]].  Then access dmidecode.exe from a samba share.
 
 Run dmidecode and see if the SMBIOS information is making it into your VM.   The output should contain something like this:
 
