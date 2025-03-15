@@ -1,3 +1,6 @@
+[[Installation Guide|Installation-Guide]]
+
+[[Previous installation step: Finish Windows VM|Finish Windows VM]]
 ### After.sh.erb
 Re-enable the after.sh.erb script by re-naming it back to after.sh.erb  This will prevent user tickets of "it doesn't work" because they clicked on the connection button before it was ready.
 
