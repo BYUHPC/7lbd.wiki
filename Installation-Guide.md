@@ -52,5 +52,5 @@ See https://github.com/BYUHPC/oodproxy/wiki/spank_oodproxy for spank_oodproxy in
 
 ### Enable spank_oodproxy support in 7lbd
 
-- Add the `--oodproxy-register=1` sbatch parameter to `submit.yml`.
+- Add the `--oodproxy-register=1` sbatch parameter to `submit.yml.erb`.
 - Enable the connector (FIXME: document this)
