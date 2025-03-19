@@ -12,6 +12,31 @@ The smbd server running in the OOD job has no access to network resources outsid
 What is the "gnutils_fips_override"?
 When smbd is run on a host that uses FIPS, then smbd is going to be held to certain standards for authentication and encryption.  In our case, smbd is indeed running on a host that is running in FIPS mode, but the network SMBD is talking on is an isolated network namespace with no external routes.  In this case, we allow connections to smbd inside the network namespace without any authentication.  Smbd does not allow this behavior when it detects FIPS mode, so in this case we used a library that overrides this behavior and allows smbd to operate without authentication while in FIPS mode.  We urge extreme caution when setting this up.  We are not your compliance officer or auditor and make no guarantees.
 
+That said, here is the comment from the header of [gnutls_fips_override.c](https://github.com/BYUHPC/7lbd/blob/main/7lbd_apps/gnutls_fips_override/gnutls_fips_override.c):
+> This disables FIPS mode compliance in smbd. This is not intended to cheat on
+> compliance requirements. This is only to be used in situations where CUI is
+> not and cannot be involved. Alternatively, if you have sufficient other
+> controls in place that protect the confidentiality of the CUI, this may be
+> appropriate to use. An example would be smbd inside of an isolated network
+> namespace where a Windows VM, also inside the isolated namespace, needs to
+> talk to Samba to gain access to files hosted on Linux. This has not been
+> tested with Windows in FIPS mode and is assumed to not work in that case. The
+> "correct" solution in that case is Kerberos/AD authentication.
+
+> According to "SC.L2-3.13.11 – CUI ENCRYPTION", CMMC Assessment Guide – Level 2 Version 2.13:
+> >  Encryption used for other purposes, such as within applications or devices within
+> >  the protected environment of the covered OSA information system, would not
+> >  need to use FIPS-validated cryptography.
+>
+> Retrieved from https://dodcio.defense.gov/Portals/0/Documents/CMMC/AssessmentGuideL2v2.pdf on March 5, 2025
+
+> YMMV. This may break things, delete files, send your files to agents from
+> $BAD_COUNTRY, make you non-compliant, drain your bank account, send you to
+> jail, burn down your data center, or simply just not work right. Use only as
+> directed. Ask legal counsel and auditors if gnutls_fips_override is right for
+> you.
+
+
 ## The samba_start.sh script
 The samba_start.sh script is run as part of the Open OnDemand job.  it [[creates a samba config|7lbd-OOD-Install#samba_startsh]] and starts smbd as the user inside the network namespace.  Edit the shares in the generated config to match whatever shares you want to create for your users.
 
