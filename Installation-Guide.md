@@ -43,7 +43,13 @@ We will now [[finish the Windows VM|Finish-Windows-VM]] by setting a permanent W
 After completing the Windows VM above, it is time to [[revert some temporary settings and test the VM|Getting-ready-for-production]].
 
 ## oodproxy (optional)
-WIP
+
+See https://github.com/BYUHPC/oodproxy/wiki for information about BYU's oodproxy solution.
+
 ### Install the spank_oodproxy
+
+See https://github.com/BYUHPC/oodproxy/wiki/spank_oodproxy for spank_oodproxy installation instructions.
+
 ### Enable spank_oodproxy support in 7lbd
 
+Add the `--oodproxy-register=1` sbatch parameter to `submit.yml`.
