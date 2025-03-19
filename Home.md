@@ -23,4 +23,6 @@ Short demonstrations of the user experience for each client connector
 ## Getting Started
 The [[getting started guide|Getting Started]] provides a high-level summary of the installation process, giving you an idea of what to expect to get 7lbd running without having to read through the [[Installation Guide|Installation-Guide]]. The installation process consists of many steps, and this guide offers a bird's-eye view of what to expect.
 
----
+## Presentation at Global Open OnDemand Conference 2025:
+- [PDF](https://byu.box.com/s/h9qyuwzrij35ewi8yd23za6gl66hu6km)
+- Video will be linked as soon as it's posted by GOOD
