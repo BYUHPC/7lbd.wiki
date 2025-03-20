@@ -1,4 +1,4 @@
-### Why are connectors necessary?
+# ### Why are connectors necessary?
 
 One of the main security features of 7lbd is that all job processes run in a network namespace with no external routes. This means that every process running in a 7lbd Open OnDemand job has a completely separate network stack, set up by the [[spank_iso_netns plugin|https://github.com/BYUHPC/spank_iso_netns]] exclusively for that job. These network stacks are 100% independent from one another, each with its own interfaces, routing tables, nft/iptables rulesets, etc. They do not share any elements with the host’s operating system network stack.
 
@@ -20,7 +20,7 @@ server.listen(3000, '0.0.0.0', () => { console.log('Server is listening on port 
 ```
 If this code were to be run inside a 7lbd job in the network namespace, the listener could only be accessed by other job processes.   That is why the ISO NETNS Spank plugin opens the needed sockets and binds them to ports before the network namespace is created.
 
-Now, consider the `server.listen()` command below. In this instance, another process has already opened the socket and bound it to a port; the actual listen call has already been run elsewhere. In the code below, we are simply helping the "server" object know where the existing socket lives by providing it with a valid file descriptor. If that inherited file descriptor points to a socket that was created outside of the network namespace, then it will be able to communicate externally.
+Now, consider the `server.listen()` command below. In this instance, another process has already opened the socket and bound it to a port; the actual listen call has already been run by the spank_iso_netns plugin. In the code below, we are simply helping the "server" object know where the existing socket lives by providing it with a valid file descriptor. If that inherited file descriptor points to a socket that was created outside of the network namespace, then it will be able to communicate externally.
 ```node.js
 server.listen({ fd: myFd }, () => { 
   console.log('Server is listening using the provided file descriptor.'); 
