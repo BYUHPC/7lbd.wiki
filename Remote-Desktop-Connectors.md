@@ -1,4 +1,4 @@
-# ### Why are connectors necessary?
+### Why are connectors necessary?
 
 One of the main security features of 7lbd is that all job processes run in a network namespace with no external routes. This means that every process running in a 7lbd Open OnDemand job has a completely separate network stack, set up by the [[spank_iso_netns plugin|https://github.com/BYUHPC/spank_iso_netns]] exclusively for that job. These network stacks are 100% independent from one another, each with its own interfaces, routing tables, nft/iptables rulesets, etc. They do not share any elements with the host’s operating system network stack.
 
