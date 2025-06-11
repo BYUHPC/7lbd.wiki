@@ -25,4 +25,4 @@ The [[getting started guide|Getting Started]] provides a high-level summary of t
 
 ## Presentation at Global Open OnDemand Conference 2025:
 - [PDF](https://drive.google.com/file/d/1IXPtU7V1fiFq6Cq7958ssWRDHm8ayApZ/view?usp=drive_link)
-- Video will be linked as soon as it's posted by GOOD
+- [Video](https://vimeo.com/1088885760)
